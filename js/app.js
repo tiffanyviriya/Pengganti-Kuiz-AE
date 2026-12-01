@@ -1,7 +1,54 @@
 // app.js - navigasi fase, halaman panduan, popup, dan fungsi umum
 
 var urutanFase = ["prelim", "a", "b", "c", "d", "e", "f", "g"];
+
+// palet warna: "ungu" (senja) atau "hijau"
+var tema = localStorage.getItem("ucn_tema") || "ungu";
+
+function terapkanTema() {
+  document.body.classList.toggle("tema-hijau", tema === "hijau");
+  var tombol = document.querySelectorAll(".toggle-tema button");
+  for (var i = 0; i < tombol.length; i++) {
+    tombol[i].classList.toggle("aktif", tombol[i].getAttribute("data-tema") === tema);
+  }
+}
+
+function gantiTema(namaTema) {
+  tema = namaTema;
+  localStorage.setItem("ucn_tema", tema);
+  terapkanTema();
+  // gambar SVG perlu digambar ulang dengan warna baru
+  var posisi = window.scrollY;
+  tampilkanHalaman();
+  window.scrollTo(0, posisi);
+}
 var tabAktif = "panduan";
+
+// artefak yang WAJIB bisa diisi (sesuai ketentuan tugas)
+var artefakWajib = [
+  { hash: "c-data", fase: "c", label: "Phase C - Data Architecture", nama: "Data Entity / Data Component Catalog",
+    isi: "Daftar entitas data, deskripsinya, dan komponen penyimpanannya (logis dan fisik)." },
+  { hash: "c-aplikasi", fase: "c", label: "Phase C - Application Architecture", nama: "Application Portfolio Catalog",
+    isi: "Daftar aplikasi, fungsi bisnis yang didukung, dan status aplikasi (dipertahankan, baru, dihentikan, dll.)." },
+  { hash: "f-rencana", fase: "f", label: "Phase F - Migration Planning", nama: "Implementation and Migration Plan",
+    isi: "Paket pekerjaan, urutan implementasi, jadwal, dan dependensi antarpaket." }
+];
+
+function kartuArtefak(daftar) {
+  var html = "<div class='artefak-grid'>";
+  for (var i = 0; i < daftar.length; i++) {
+    var a = daftar[i];
+    html += "<a class='artefak-kartu' href='#" + a.hash + "'>";
+    html += "<span class='badge-wajib'>Wajib</span>";
+    html += "<p class='label-kecil'>" + a.label + "</p>";
+    html += "<b>" + a.nama + "</b>";
+    html += "<span class='kecil'>" + a.isi + "</span>";
+    html += "<span class='fitur'>Tambah &middot; Ubah &middot; Hapus &middot; Simpan &middot; Tampilkan</span>";
+    html += "<span class='buka'>Buka artefak &rarr;</span>";
+    html += "</a>";
+  }
+  return html + "</div>";
+}
 
 // ---------- fungsi bantu ----------
 
@@ -94,12 +141,33 @@ function tampilPesan(idEl, teks, error) {
 // ---------- halaman ----------
 
 function tampilkanHalaman() {
-  var kode = location.hash.replace("#", "");
-  if (kode === "") kode = "beranda";
+  var hash = location.hash.replace("#", "");
+  if (hash === "") hash = "beranda";
+
+  // hash khusus untuk membuka artefak langsung
+  var kode = hash;
+  if (hash === "c-data" || hash === "c-aplikasi") {
+    kode = "c";
+    tabAktif = "artefak";
+    katalogAktif = hash === "c-data" ? "data" : "aplikasi";
+  } else if (hash === "f-rencana") {
+    kode = "f";
+    tabAktif = "artefak";
+  } else {
+    tabAktif = "panduan";
+  }
 
   var link = document.querySelectorAll("#menuFase a");
   for (var i = 0; i < link.length; i++) {
-    link[i].classList.toggle("aktif", link[i].getAttribute("data-kode") === kode);
+    var k = link[i].getAttribute("data-kode");
+    link[i].classList.toggle("aktif", k === hash || (k === kode && tabAktif === "panduan"));
+  }
+
+  // di HP menu jadi baris yang bisa digeser, jadi geser ke menu yang aktif
+  var menuAktif = document.querySelector("#menuFase a.aktif");
+  if (menuAktif && window.innerWidth <= 900) {
+    var nav = document.getElementById("menuFase");
+    nav.scrollLeft = menuAktif.offsetLeft - 20;
   }
 
   var fase = cariFase(kode);
@@ -114,6 +182,10 @@ function tampilkanHalaman() {
 function tampilkanBeranda() {
   var html = "";
   html += htmlPembuka();
+
+  html += "<h2 class='judul-seksi'>Artefak wajib yang bisa diisi</h2>";
+  html += "<p class='kecil sub-seksi'>Sesuai ketentuan tugas, hanya tiga artefak ini yang wajib interaktif. Fase lain berisi panduan dan contoh.</p>";
+  html += kartuArtefak(artefakWajib);
 
   html += "<h2 class='judul-seksi' id='pilihFase'>Pilih fase</h2>";
   html += "<div class='fase-grid'>";
@@ -159,7 +231,7 @@ function tampilkanFase(fase) {
   if (fase.punyaArtefak) {
     html += "<div class='tab-wrap'>";
     html += "<button class='tab " + (tabAktif === "panduan" ? "tab-aktif" : "") + "' onclick=\"gantiTab('panduan')\">Panduan</button>";
-    html += "<button class='tab " + (tabAktif === "artefak" ? "tab-aktif" : "") + "' onclick=\"gantiTab('artefak')\">Studio Artefak</button>";
+    html += "<button class='tab " + (tabAktif === "artefak" ? "tab-aktif" : "") + "' onclick=\"gantiTab('artefak')\">Studio Artefak <span class='badge-wajib'>Wajib</span></button>";
     html += "</div>";
   }
 
@@ -193,6 +265,14 @@ function tampilkanFase(fase) {
 function tampilkanPanduan(fase) {
   var html = "";
 
+  if (fase.punyaArtefak) {
+    var punyaFase = artefakWajib.filter(function (a) { return a.fase === fase.kode; });
+    html += "<div class='kotak-wajib'>";
+    html += "<p><b>Fase ini punya artefak wajib.</b> Selain membaca panduan, kamu bisa langsung mengisi artefaknya:</p>";
+    html += kartuArtefak(punyaFase);
+    html += "</div>";
+  }
+
   html += "<div class='kartu'>";
   html += "<h3>Tujuan fase</h3>";
   html += buatList(fase.tujuan);
@@ -206,7 +286,11 @@ function tampilkanPanduan(fase) {
     html += "<li>" + fase.aktivitas[i] + "</li>";
   }
   html += "</ol></div>";
-  html += "<div class='kartu'><h3><span class='angka'>3</span> Output</h3>" + buatList(fase.output) + "</div>";
+  html += "<div class='kartu'><h3><span class='angka'>3</span> Output</h3>" + buatList(fase.output);
+  if (!fase.punyaArtefak) {
+    html += "<p class='catatan-artefak'>Artefak fase ini cukup dipahami lewat contoh di bawah. Artefak yang wajib diisi ada di <a href='#c-data'>Phase C</a> dan <a href='#f-rencana'>Phase F</a>.</p>";
+  }
+  html += "</div>";
   html += "</div>";
 
   html += "<div class='kartu kartu-contoh'>";
@@ -215,7 +299,7 @@ function tampilkanPanduan(fase) {
   html += "<p>" + fase.contoh.intro + "</p>";
   html += buatList(fase.contoh.poin);
   if (fase.punyaArtefak) {
-    html += "<button class='tombol' onclick=\"gantiTab('artefak')\">Buka Studio Artefak &rarr;</button>";
+    html += "<button class='tombol' onclick=\"gantiTab('artefak')\">Isi artefak wajib fase ini &rarr;</button>";
   }
   html += "</div>";
 
@@ -225,20 +309,18 @@ function tampilkanPanduan(fase) {
 }
 
 function gantiTab(nama) {
-  tabAktif = nama;
-  var posisiScroll = window.scrollY;
-  tampilkanHalamanTanpaScroll();
-  window.scrollTo(0, Math.min(posisiScroll, 200));
-}
-
-function tampilkanHalamanTanpaScroll() {
-  var kode = location.hash.replace("#", "");
-  var fase = cariFase(kode);
-  if (fase) tampilkanFase(fase);
+  var kode = location.hash.replace("#", "").split("-")[0];
+  if (nama === "panduan") {
+    location.hash = kode;
+  } else if (kode === "c") {
+    location.hash = katalogAktif === "aplikasi" ? "c-aplikasi" : "c-data";
+  } else {
+    location.hash = "f-rencana";
+  }
 }
 
 // ---------- reset ----------
-document.getElementById("btnReset").addEventListener("click", function () {
+function resetData() {
   var yakin = confirm("Semua isian artefak akan diganti dengan data contoh. Lanjutkan?");
   if (!yakin) return;
   localStorage.removeItem(KUNCI_DATA);
@@ -249,14 +331,16 @@ document.getElementById("btnReset").addEventListener("click", function () {
   muatDataF();
   tampilkanHalaman();
   tampilNotif("Data artefak dikembalikan ke contoh.");
-});
+}
+
+document.getElementById("btnReset").addEventListener("click", resetData);
 
 window.addEventListener("hashchange", function () {
-  tabAktif = "panduan";
   tutupModal();
   tampilkanHalaman();
 });
 
+terapkanTema();
 muatDataC();
 muatDataF();
 tampilkanHalaman();

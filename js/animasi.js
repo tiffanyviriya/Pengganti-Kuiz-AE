@@ -51,7 +51,7 @@ function htmlPembuka() {
   h += "</div>";
 
   h += "</section>";
-  return h;
+  return warnaTema(h);
 }
 
 function mulaiOrbit() {

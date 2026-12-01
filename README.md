@@ -26,4 +26,5 @@ Data artefak disimpan di localStorage browser. Tombol "Reset data ke contoh" men
 - `js/fase-f.js` - tambah/ubah/hapus paket kerja, cek dependensi, jadwal
 - `js/visual.js` - ikon 3D dan diagram tiap fase (SVG)
 - `js/animasi.js` - animasi pembuka: siklus ADM yang berputar
+- `img/logo-itb.png` - logo ITB
 - `js/app.js` - navigasi fase dan fungsi umum

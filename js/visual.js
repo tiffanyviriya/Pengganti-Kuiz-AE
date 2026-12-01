@@ -11,6 +11,23 @@ var warna = {
   coral: ["#c76476", "#A34054", "#7d2c3e"]
 };
 
+// warna versi palet "hijau" (palet pertama: hijau - oranye)
+// kalau palet hijau aktif, setiap warna ungu di gambar diganti pasangannya
+var petaHijau = {
+  "#e9bcb9": "#F6DAC0", "#1b1931": "#213843", "#ed9e59": "#FEAF76", "#662249": "#468D8B",
+  "#a34054": "#DA6D58", "#44174e": "#2f6b6a", "#f6e0dd": "#b5ddd5", "#cf9893": "#dcb994",
+  "#c9938f": "#4f9387", "#7d2c3e": "#b2503e", "#6a5d70": "#4b5d63", "#34305a": "#3a5a68",
+  "#100f20": "#162a31", "#fde2c6": "#ffe3c9", "#fbeeed": "#fdf0e3", "#f6c493": "#ffd0a8",
+  "#c97b3c": "#e08f55", "#c76476": "#f0947f", "#b9a9b8": "#9aa8ad", "#9a4a78": "#8cc4ba"
+};
+
+function warnaTema(teks) {
+  if (typeof tema === "undefined" || tema !== "hijau") return teks;
+  return teks.replace(/#[0-9a-fA-F]{6}\b/g, function (h) {
+    return petaHijau[h.toLowerCase()] || h;
+  });
+}
+
 function poly(titik, isi) {
   var s = "";
   for (var i = 0; i < titik.length; i++) s += titik[i][0] + "," + titik[i][1] + " ";
@@ -148,7 +165,7 @@ function ikonFase(kode, ukuran) {
     g += poly([[22, 52], [50, 22], [50, 66]], warna.coral[1]);
     g += poly([[50, 22], [78, 52], [50, 66]], warna.coral[2]);
   }
-  return "<svg class='ikon3d' viewBox='0 0 100 100' width='" + ukuran + "' height='" + ukuran + "'>" + g + "</svg>";
+  return warnaTema("<svg class='ikon3d' viewBox='0 0 100 100' width='" + ukuran + "' height='" + ukuran + "'>" + g + "</svg>");
 }
 
 // ---------- diagram per fase ----------
@@ -252,7 +269,7 @@ function visualFase(kode) {
     h += "<li class='catat'>Excel lama masih dipakai 2 program &rarr; dispensasi sampai WP-04 selesai</li>";
     h += "</ul></div></div>";
   }
-  return h;
+  return warnaTema(h);
 }
 
 function kotakNode(x, y, w, h, teks, isi, warnaTeks) {

@@ -50,6 +50,12 @@ function paketTerurut() {
 function tampilkanStudioF() {
   var html = "";
 
+  html += "<div class='kartu kartu-judul-f'>";
+  html += "<h3>Implementation and Migration Plan <span class='badge-wajib'>Wajib</span></h3>";
+  html += "<p class='kecil'>Jadwal proyek untuk mewujudkan Target Architecture (TOGAF 9.2, 32.2.14): strategi implementasi, paket pekerjaan, urutan, dan dependensi.</p>";
+  html += "<div class='info-artefak'><span><b>Cara pakai:</b> klik + Tambah paket kerja, atau Ubah / Hapus di tiap baris</span><span><b>Simpan:</b> otomatis di browser</span><span><b>Terhubung ke:</b> Application Portfolio Catalog (Phase C)</span></div>";
+  html += "</div>";
+
   // 1. strategi
   html += "<div class='kartu'>";
   html += "<div class='kepala-artefak'><div><h3>1. Implementation and Migration Strategy</h3>";
@@ -78,7 +84,7 @@ function tampilkanStudioF() {
   html += "<span class='leg'><i class='ta-target'></i>" + namaTA["Target"] + "</span></p>";
   html += "<div id='gantt'></div>";
   html += "</div>";
-  html += "<p class='kecil catatan-simpan'>Perubahan tersimpan otomatis di browser ini.</p>";
+  html += "<p class='kecil catatan-simpan'>Perubahan tersimpan otomatis di browser ini. <button class='link-reset' onclick='resetData()'>Reset ke data contoh</button></p>";
 
   document.getElementById("isiTab").innerHTML = html;
   tampilkanSemuaF();

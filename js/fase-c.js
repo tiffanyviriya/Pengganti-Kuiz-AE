@@ -49,7 +49,7 @@ function ambilCeklis(idWadah) {
 
 function gantiKatalog(nama) {
   katalogAktif = nama;
-  tampilkanStudioC();
+  location.hash = nama === "data" ? "c-data" : "c-aplikasi";
 }
 
 function tampilkanStudioC() {
@@ -62,24 +62,26 @@ function tampilkanStudioC() {
   html += "<div class='kartu'>";
   if (katalogAktif === "data") {
     html += "<div class='kepala-artefak'><div>";
-    html += "<h3>Data Entity / Data Component Catalog</h3>";
-    html += "<p class='kecil'>Entitas data dan komponen data logis/fisik tempat data disimpan (TOGAF 9.2, 31.6.4).</p>";
+    html += "<h3>Data Entity / Data Component Catalog <span class='badge-wajib'>Wajib</span></h3>";
+    html += "<p class='kecil'>Mencatat semua data yang dipakai organisasi beserta tempat penyimpanannya (TOGAF 9.2, 31.6.4). Isinya: Data Entity, Logical Data Component, Physical Data Component.</p>";
     html += "</div><button class='tombol' id='btnTambahEntitas' onclick='bukaFormEntitas(null)'>+ Tambah entitas</button></div>";
+    html += "<div class='info-artefak'><span><b>Cara pakai:</b> klik + Tambah, atau Ubah / Hapus di tiap baris</span><span><b>Simpan:</b> otomatis di browser</span><span><b>Terhubung ke:</b> Application Portfolio Catalog (kolom Dipakai oleh)</span></div>";
     html += "<div class='scroll-tabel'><table class='tabel'><thead><tr>";
     html += "<th>ID</th><th>Entitas data</th><th>Komponen logis</th><th>Komponen fisik (penyimpanan)</th><th>Pemilik</th><th>Klasifikasi</th><th>Dipakai oleh</th><th></th>";
     html += "</tr></thead><tbody id='tabelEntitas'></tbody></table></div>";
   } else {
     html += "<div class='kepala-artefak'><div>";
-    html += "<h3>Application Portfolio Catalog</h3>";
-    html += "<p class='kecil'>Daftar aplikasi, fungsi bisnis yang didukung (dari Phase B), dan statusnya (TOGAF 9.2, 31.6.5).</p>";
+    html += "<h3>Application Portfolio Catalog <span class='badge-wajib'>Wajib</span></h3>";
+    html += "<p class='kecil'>Mencatat semua aplikasi organisasi, fungsi bisnis yang didukung, dan statusnya (TOGAF 9.2, 31.6.5). Isinya: Information System Service, Logical dan Physical Application Component.</p>";
     html += "</div><button class='tombol' id='btnTambahAplikasi' onclick='bukaFormAplikasi(null)'>+ Tambah aplikasi</button></div>";
+    html += "<div class='info-artefak'><span><b>Cara pakai:</b> klik + Tambah, atau Ubah / Hapus di tiap baris</span><span><b>Simpan:</b> otomatis di browser</span><span><b>Terhubung ke:</b> fungsi bisnis F1 - F8 (Phase B) dan paket kerja (Phase F)</span></div>";
     html += "<p class='ringkas-status' id='ringkasStatus'></p>";
     html += "<div class='scroll-tabel'><table class='tabel'><thead><tr>";
     html += "<th>ID</th><th>Aplikasi</th><th>Layanan sistem informasi</th><th>Fungsi bisnis</th><th>Data</th><th>Status</th><th></th>";
     html += "</tr></thead><tbody id='tabelAplikasi'></tbody></table></div>";
   }
   html += "</div>";
-  html += "<p class='kecil catatan-simpan'>Perubahan tersimpan otomatis di browser ini. Aplikasi (APP) di katalog ini dipakai lagi di Studio Artefak Phase F.</p>";
+  html += "<p class='kecil catatan-simpan'>Perubahan tersimpan otomatis di browser ini. <button class='link-reset' onclick='resetData()'>Reset ke data contoh</button></p>";
 
   document.getElementById("isiTab").innerHTML = html;
   if (katalogAktif === "data") tampilkanTabelEntitas();

@@ -1,30 +1,30 @@
 # TOGAF ADM Navigator
 
-Tugas Pengganti Kuis - Arsitektur Enterprise
+Tugas pengganti kuis Arsitektur Enterprise.
 
-Website panduan TOGAF ADM (Preliminary sampai Phase G) berdasarkan TOGAF Standard 9.2,
-dengan studio artefak interaktif untuk:
+Panduan ini membahas Preliminary sampai Phase G berdasarkan TOGAF Standard 9.2. Contohnya mengikuti pengembangan sistem beasiswa di Universitas Cendekia Nusantara (UCN), sebuah universitas fiktif.
 
-- Phase C - Data Entity / Data Component Catalog
-- Phase C - Application Portfolio Catalog
-- Phase F - Implementation and Migration Plan
+Di Phase C dan Phase F, kamu bisa mencoba mengisi tiga artefak tugas berikut.
 
-Studi kasus: Sistem Beasiswa, Direktorat Kemahasiswaan Universitas Cendekia Nusantara (UCN) - fiktif.
+- Data Entity / Data Component Catalog (Phase C)
+- Application Portfolio Catalog (Phase C)
+- Implementation and Migration Plan (Phase F)
 
-## Cara menjalankan
+## Cara membuka
 
-Buka `index.html` di browser. Tidak perlu install apa-apa.
-Data artefak disimpan di localStorage browser. Tombol "Reset data ke contoh" mengembalikan data contoh.
+Buka `index.html` di browser. Kamu bisa langsung memakai panduan dan mengisi artefak tanpa instalasi. Browser menyimpan perubahan di `localStorage`. Kalau mau mulai lagi dari isian awal, klik **Kembalikan data contoh**.
 
-## Struktur file
+## Isi proyek
 
-- `index.html` - halaman utama (sidebar + konten)
-- `style.css` - tampilan
-- `js/konten.js` - isi panduan tiap fase dan studi kasus
-- `js/contoh.js` - data contoh artefak
-- `js/fase-c.js` - tambah/ubah/hapus katalog data dan aplikasi
-- `js/fase-f.js` - tambah/ubah/hapus paket kerja, cek dependensi, jadwal
-- `js/visual.js` - ikon 3D dan diagram tiap fase (SVG)
-- `js/animasi.js` - animasi pembuka: siklus ADM yang berputar
-- `img/logo-itb.png` - logo ITB
-- `js/app.js` - navigasi fase dan fungsi umum
+| File | Isi |
+| --- | --- |
+| `index.html` | Halaman utama dan menu fase |
+| `style.css` | Tampilan situs |
+| `js/konten.js` | Panduan tiap fase dan studi kasus |
+| `js/contoh.js` | Data contoh untuk katalog dan rencana migrasi |
+| `js/fase-c.js` | Formulir dan tabel katalog data serta aplikasi |
+| `js/fase-f.js` | Formulir paket kerja, pengecekan dependensi, dan jadwal |
+| `js/visual.js` | Ikon dan diagram tiap fase |
+| `js/animasi.js` | Diagram siklus ADM yang berputar di beranda |
+| `img/logo-itb.png` | Logo ITB |
+| `js/app.js` | Navigasi dan fungsi umum |

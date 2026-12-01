@@ -29,8 +29,8 @@ function htmlPembuka() {
 
   h += "<div class='intro-teks'>";
   h += "<p class='intro-label'>TOGAF Standard 9.2</p>";
-  h += "<h1>Panduan TOGAF ADM, fase demi fase</h1>";
-  h += "<p>Pelajari Preliminary sampai Phase G dengan satu studi kasus, lalu isi artefaknya langsung di Phase C dan Phase F.</p>";
+  h += "<h1>Panduan TOGAF ADM</h1>";
+  h += "<p>Ikuti studi kasus Sistem Beasiswa UCN dari Preliminary sampai Phase G. Kamu bisa mencoba mengisi katalog dan rencana migrasi di Phase C dan Phase F.</p>";
   h += "<div class='intro-tombol'><a class='tombol tombol-oranye' href='#prelim'>Mulai dari Preliminary &rarr;</a>";
   h += "<a class='tombol tombol-transparan' href='#pilih-fase' onclick=\"document.getElementById('pilihFase').scrollIntoView({behavior:'smooth'}); return false;\">Lihat semua fase</a></div>";
   h += "</div>";
@@ -47,7 +47,7 @@ function htmlPembuka() {
     h += "<span><b>" + f.huruf + "</b> " + f.nama + "</span>";
     h += "</" + tag + ">";
   }
-  h += "<p class='orbit-ket'>Arahkan kursor untuk menghentikan putaran &middot; klik fase untuk membuka</p>";
+  h += "<p class='orbit-ket'>Klik fase yang ingin dibuka. Arahkan kursor ke diagram untuk menjeda putarannya.</p>";
   h += "</div>";
 
   h += "</section>";

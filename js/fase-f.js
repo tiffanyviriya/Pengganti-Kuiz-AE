@@ -52,14 +52,14 @@ function tampilkanStudioF() {
 
   html += "<div class='kartu kartu-judul-f'>";
   html += "<h3>Implementation and Migration Plan <span class='badge-wajib'>Wajib</span></h3>";
-  html += "<p class='kecil'>Jadwal proyek untuk mewujudkan Target Architecture (TOGAF 9.2, 32.2.14): strategi implementasi, paket pekerjaan, urutan, dan dependensi.</p>";
+  html += "<p class='kecil'>Rencana ini mencatat pekerjaan yang perlu dilakukan, kapan dikerjakan, dan pekerjaan mana yang harus selesai lebih dulu (TOGAF 9.2, 32.2.14).</p>";
   html += "<div class='info-artefak'><span><b>Cara pakai:</b> klik + Tambah paket kerja, atau Ubah / Hapus di tiap baris</span><span><b>Simpan:</b> otomatis di browser</span><span><b>Terhubung ke:</b> Application Portfolio Catalog (Phase C)</span></div>";
   html += "</div>";
 
   // 1. strategi
   html += "<div class='kartu'>";
   html += "<div class='kepala-artefak'><div><h3>1. Implementation and Migration Strategy</h3>";
-  html += "<p class='kecil'>Arah implementasi dan pendekatan urutan (TOGAF 9.2, 32.2.14).</p></div>";
+  html += "</div>";
   html += "<button class='tombol tombol-garis' onclick='bukaFormStrategi()'>Ubah strategi</button></div>";
   html += "<p class='teks-strategi' id='teksStrategiTampil'>" + esc(strategi) + "</p>";
   html += "</div>";
@@ -67,7 +67,7 @@ function tampilkanStudioF() {
   // 2. paket kerja
   html += "<div class='kartu'>";
   html += "<div class='kepala-artefak'><div><h3>2. Paket kerja (work packages)</h3>";
-  html += "<p class='kecil'>Urutan, jadwal, dan dependensi tiap paket kerja. Aplikasi diambil dari katalog Phase C.</p></div>";
+  html += "<p class='kecil'>Pilih aplikasi untuk tiap paket kerja dari katalog di Phase C.</p></div>";
   html += "<button class='tombol' id='btnTambahPaket' onclick='bukaFormPaket(null)'>+ Tambah paket kerja</button></div>";
   html += "<div class='ringkasan-f'><span id='ringkasanBiaya'></span><span id='peringatan'></span></div>";
   html += "<div class='scroll-tabel'><table class='tabel'><thead><tr>";
@@ -78,13 +78,13 @@ function tampilkanStudioF() {
   // 3. jadwal
   html += "<div class='kartu'>";
   html += "<h3>3. Jadwal implementasi</h3>";
-  html += "<p class='kecil'>Bulan 1 = Januari 2027. ";
+  html += "<p class='kecil'>Jadwal dimulai pada Januari 2027. ";
   html += "<span class='leg'><i class='ta-1'></i>" + namaTA["TA-1"] + "</span>";
   html += "<span class='leg'><i class='ta-2'></i>" + namaTA["TA-2"] + "</span>";
   html += "<span class='leg'><i class='ta-target'></i>" + namaTA["Target"] + "</span></p>";
   html += "<div id='gantt'></div>";
   html += "</div>";
-  html += "<p class='kecil catatan-simpan'>Perubahan tersimpan otomatis di browser ini. <button class='link-reset' onclick='resetData()'>Reset ke data contoh</button></p>";
+  html += "<p class='kecil catatan-simpan'>Perubahan tersimpan otomatis di browser ini. <button class='link-reset' onclick='resetData()'>Kembalikan data contoh</button></p>";
 
   document.getElementById("isiTab").innerHTML = html;
   tampilkanSemuaF();
@@ -128,7 +128,7 @@ function tampilkanTabelPaket() {
     isi += "<td class='tengah'>" + esc(p.urutan) + "</td>";
     isi += "<td class='kode'>" + esc(p.id) + "</td>";
     isi += "<td><b>" + esc(p.nama) + "</b><br><span class='kecil'>" + esc(p.deskripsi) + "</span>";
-    isi += "<br><span class='kecil'>Nilai bisnis: " + esc(p.nilai) + (p.pic ? " &middot; PIC: " + esc(p.pic) : "") + (p.risiko ? " &middot; Risiko: " + esc(p.risiko) : "") + "</span></td>";
+    isi += "<br><span class='kecil'>Nilai bisnis: " + esc(p.nilai) + (p.pic ? ", penanggung jawab: " + esc(p.pic) : "") + (p.risiko ? ", risiko: " + esc(p.risiko) : "") + "</span></td>";
     isi += "<td class='kecil'>" + (app ? esc(app.id) + "<br>" + esc(app.nama) : "-") + "</td>";
     isi += "<td><span class='label label-" + esc(p.ta).toLowerCase() + "'>" + esc(p.ta) + "</span></td>";
     isi += "<td class='nowrap'>" + esc(p.mulai) + (p.selesai !== p.mulai ? " - " + esc(p.selesai) : "") + "</td>";
@@ -226,7 +226,7 @@ function bukaFormPaket(id) {
   f += "<label>Bulan selesai *<input id='wpSelesai' type='number' min='1' max='24' value='" + esc(p.selesai) + "'></label>";
   f += "</div>";
 
-  f += "<p class='label-form'>Bergantung pada (harus selesai dulu)</p><div id='cekDependensi' class='ceklis'>";
+  f += "<p class='label-form'>Paket yang harus selesai lebih dulu</p><div id='cekDependensi' class='ceklis'>";
   var urut = paketTerurut();
   var adaPilihan = false;
   for (var k = 0; k < urut.length; k++) {
@@ -257,15 +257,15 @@ function simpanPaket() {
   var selesai = parseInt(document.getElementById("wpSelesai").value, 10);
 
   if (nama === "") {
-    tampilPesan("pesanPaket", "Nama paket kerja wajib diisi.", true);
+    tampilPesan("pesanPaket", "Isi nama paket kerja dulu.", true);
     return;
   }
   if (isNaN(urutan) || urutan < 1) {
-    tampilPesan("pesanPaket", "Urutan harus angka 1 atau lebih.", true);
+    tampilPesan("pesanPaket", "Masukkan angka 1 atau lebih untuk urutan.", true);
     return;
   }
   if (isNaN(mulai) || isNaN(selesai) || mulai < 1 || selesai < mulai || selesai > 24) {
-    tampilPesan("pesanPaket", "Bulan tidak valid (1 - 24, dan bulan selesai tidak boleh sebelum bulan mulai).", true);
+    tampilPesan("pesanPaket", "Pilih bulan 1 sampai 24. Bulan selesai harus sama dengan atau setelah bulan mulai.", true);
     return;
   }
 

@@ -197,14 +197,14 @@ function visualFase(kode) {
     h += "</div>";
   } else if (kode === "a") {
     h += "<div class='dua-kolom'>";
-    h += "<div><p class='judul-mini'>Stakeholder Map (pengaruh vs kepentingan)</p>";
+    h += "<div><p class='judul-mini'>Stakeholder Map berdasarkan pengaruh dan kepentingan</p>";
     h += "<div class='stake-wrap'><div class='stake-sumbu-y'>Pengaruh &uarr;</div><div class='stake-grid'>";
     h += "<div class='stake s-puas'><b>Keep satisfied</b>Wakil Dekan, Donor, SPI &amp; petugas PDP</div>";
     h += "<div class='stake s-kunci'><b>Key players</b>Direktur, Subdit Beasiswa, Dit. Keuangan, DSTI</div>";
     h += "<div class='stake s-pantau'><b>Monitor</b>Unit lain di kampus</div>";
     h += "<div class='stake s-info'><b>Keep informed</b>Mahasiswa pendaftar, Kabinet KM</div>";
     h += "</div></div><div class='stake-sumbu-x'>Kepentingan &rarr;</div></div>";
-    h += "<div><p class='judul-mini'>KPI target (value proposition)</p><div class='kpi-grid'>";
+    h += "<div><p class='judul-mini'>Target layanan beasiswa</p><div class='kpi-grid'>";
     h += "<div class='kpi k1'><span>0</span>penerima ganda</div>";
     h += "<div class='kpi k2'><span>&le;14</span>hari dana cair</div>";
     h += "<div class='kpi k3'><span>3</span>hari kerja laporan donor</div>";
@@ -226,30 +226,30 @@ function visualFase(kode) {
     h += "</div>";
   } else if (kode === "c") {
     h += "<div class='dua-kolom'>";
-    h += "<div><p class='judul-mini'>Application landscape - Baseline</p>" + diagramBaseline() + "</div>";
-    h += "<div><p class='judul-mini'>Application landscape - Target</p>" + diagramTarget() + "</div>";
+    h += "<div><p class='judul-mini'>Aplikasi yang dipakai saat ini</p>" + diagramBaseline() + "</div>";
+    h += "<div><p class='judul-mini'>Aplikasi yang direncanakan</p>" + diagramTarget() + "</div>";
     h += "</div>";
     h += "<p class='legenda'><span class='garis-putus'></span> data dipindah manual (unduh, salin, ketik ulang) &nbsp; <span class='garis-utuh'></span> integrasi otomatis</p>";
   } else if (kode === "d") {
     h += "<div class='dua-kolom'>";
     h += "<div>" + diagramStack() + "</div>";
     h += "<div><p class='judul-mini'>Technology Standards (ringkas)</p><div class='std-list'>";
-    var std = [["Aplikasi", "PHP 8.2 + Laravel 10", warna.teal], ["Basis data", "PostgreSQL 15", warna.navy], ["Dokumen", "File storage terenkripsi", warna.coral], ["Akses", "HTTPS / TLS 1.2+ dan SSO", warna.peach], ["Integrasi", "Impor CSV &rarr; REST API, SFTP", warna.muda]];
+    var std = [["Aplikasi", "PHP 8.2 + Laravel 10", warna.teal], ["Basis data", "PostgreSQL 15", warna.navy], ["Dokumen", "File storage terenkripsi", warna.coral], ["Akses", "HTTPS / TLS 1.2+ dan SSO", warna.peach], ["Integrasi", "Impor CSV, lalu REST API. SFTP untuk pencairan.", warna.muda]];
     for (var d = 0; d < std.length; d++) {
       h += "<div class='std'><svg viewBox='0 0 40 40' width='32' height='32'>" + kubus(20, 14, 14, 12, std[d][2]) + "</svg><div><b>" + std[d][0] + "</b><br>" + std[d][1] + "</div></div>";
     }
     h += "</div></div></div>";
   } else if (kode === "e") {
-    h += "<p class='judul-mini'>Dari gap ke Transition Architectures</p>";
+    h += "<p class='judul-mini'>Tahapan perubahan sistem</p>";
     h += "<div class='ta-jalan'>";
-    h += "<div class='ta-kartu ta-k1'>" + ikonFase("prelim", 46) + "<b>TA-1</b><span>Pendaftaran Terpusat</span><small>Bulan 1 - 7 · WP-01 s.d. WP-04</small></div>";
+    h += "<div class='ta-kartu ta-k1'>" + ikonFase("prelim", 46) + "<b>TA-1</b><span>Pendaftaran Terpusat</span><small>Bulan 1 sampai 7 (WP-01 sampai WP-04)</small></div>";
     h += "<div class='ta-panah'></div>";
-    h += "<div class='ta-kartu ta-k2'>" + ikonFase("c", 46) + "<b>TA-2</b><span>Seleksi &amp; Pencairan Terintegrasi</span><small>Bulan 6 - 10 · WP-05 s.d. WP-07</small></div>";
+    h += "<div class='ta-kartu ta-k2'>" + ikonFase("c", 46) + "<b>TA-2</b><span>Seleksi &amp; Pencairan Terintegrasi</span><small>Bulan 6 sampai 10 (WP-05 sampai WP-07)</small></div>";
     h += "<div class='ta-panah'></div>";
-    h += "<div class='ta-kartu ta-k3'>" + ikonFase("a", 46) + "<b>Target</b><span>Satu Pintu Beasiswa UCN</span><small>Bulan 11 - 12 · WP-08, WP-09</small></div>";
+    h += "<div class='ta-kartu ta-k3'>" + ikonFase("a", 46) + "<b>Target</b><span>Satu Pintu Beasiswa UCN</span><small>Bulan 11 dan 12 (WP-08 dan WP-09)</small></div>";
     h += "</div>";
   } else if (kode === "f") {
-    h += "<p class='judul-mini'>Roadmap 12 bulan (Jan - Des 2027)</p>" + diagramRoadmap();
+    h += "<p class='judul-mini'>Roadmap dari Januari sampai Desember 2027</p>" + diagramRoadmap();
     h += "<div class='kpi-grid kpi-3'>";
     h += "<div class='kpi k1'><span>9</span>paket kerja</div>";
     h += "<div class='kpi k2'><span>Rp720 jt</span>dari Rp750 jt</div>";
@@ -260,13 +260,13 @@ function visualFase(kode) {
     h += "<div class='kontrak'><svg viewBox='0 0 80 96' width='76' height='92'><rect x='10' y='10' width='60' height='80' rx='4' fill='#cf9893'/><rect x='6' y='6' width='60' height='80' rx='4' fill='#E9BCB9'/>" +
          "<rect x='14' y='16' width='36' height='5' rx='2' fill='#662249'/><rect x='14' y='28' width='44' height='3' rx='1' fill='#E9BCB9'/><rect x='14' y='35' width='40' height='3' rx='1' fill='#E9BCB9'/><rect x='14' y='42' width='44' height='3' rx='1' fill='#E9BCB9'/>" +
          "<circle cx='50' cy='70' r='9' fill='#A34054'/><path d='M46 70 l3 3 l6 -6' stroke='#fff' stroke-width='2' fill='none'/><path d='M14 70 q6 -8 12 0 t12 0' stroke='#1B1931' stroke-width='1.5' fill='none'/></svg>" +
-         "<div><b>Architecture Contract</b><br>Tim arsitektur &harr; tim pengembang DSTI<br><span class='kecil'>Ruang lingkup WP-01 - WP-09, prinsip P1 - P5, jadwal review</span></div></div>";
-    h += "<div><p class='judul-mini'>Checklist compliance review</p><ul class='checklist'>";
+         "<div><b>Architecture Contract</b><br>Tim arsitektur &harr; tim pengembang DSTI<br><span class='kecil'>Mencakup WP-01 sampai WP-09, prinsip P1 sampai P5, dan jadwal pemeriksaan</span></div></div>";
+    h += "<div><p class='judul-mini'>Yang diperiksa saat Architecture Compliance Review</p><ul class='checklist'>";
     h += "<li class='ok'>Semua login lewat SSO (P2)</li>";
     h += "<li class='ok'>IPK dibaca dari SIAK, tidak diketik ulang (P3)</li>";
     h += "<li class='ok'>Dokumen di storage terenkripsi (P4)</li>";
     h += "<li class='ok'>Halaman pendaftaran nyaman di ponsel (P5)</li>";
-    h += "<li class='catat'>Excel lama masih dipakai 2 program &rarr; dispensasi sampai WP-04 selesai</li>";
+    h += "<li class='catat'>Dua program masih boleh memakai Excel sampai WP-04 selesai</li>";
     h += "</ul></div></div>";
   }
   return warnaTema(h);

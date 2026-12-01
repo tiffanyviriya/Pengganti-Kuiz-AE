@@ -63,7 +63,7 @@ function tampilkanStudioC() {
   if (katalogAktif === "data") {
     html += "<div class='kepala-artefak'><div>";
     html += "<h3>Data Entity / Data Component Catalog <span class='badge-wajib'>Wajib</span></h3>";
-    html += "<p class='kecil'>Mencatat semua data yang dipakai organisasi beserta tempat penyimpanannya (TOGAF 9.2, 31.6.4). Isinya: Data Entity, Logical Data Component, Physical Data Component.</p>";
+    html += "<p class='kecil'>Di katalog ini kamu bisa melihat data apa yang dipakai, bagaimana data dikelompokkan, dan di mana data disimpan (TOGAF 9.2, 31.6.4).</p>";
     html += "</div><button class='tombol' id='btnTambahEntitas' onclick='bukaFormEntitas(null)'>+ Tambah entitas</button></div>";
     html += "<div class='info-artefak'><span><b>Cara pakai:</b> klik + Tambah, atau Ubah / Hapus di tiap baris</span><span><b>Simpan:</b> otomatis di browser</span><span><b>Terhubung ke:</b> Application Portfolio Catalog (kolom Dipakai oleh)</span></div>";
     html += "<div class='scroll-tabel'><table class='tabel'><thead><tr>";
@@ -72,7 +72,7 @@ function tampilkanStudioC() {
   } else {
     html += "<div class='kepala-artefak'><div>";
     html += "<h3>Application Portfolio Catalog <span class='badge-wajib'>Wajib</span></h3>";
-    html += "<p class='kecil'>Mencatat semua aplikasi organisasi, fungsi bisnis yang didukung, dan statusnya (TOGAF 9.2, 31.6.5). Isinya: Information System Service, Logical dan Physical Application Component.</p>";
+    html += "<p class='kecil'>Katalog ini mencatat aplikasi yang dipakai, layanan yang diberikan, serta fungsi bisnis yang didukung (TOGAF 9.2, 31.6.5).</p>";
     html += "</div><button class='tombol' id='btnTambahAplikasi' onclick='bukaFormAplikasi(null)'>+ Tambah aplikasi</button></div>";
     html += "<div class='info-artefak'><span><b>Cara pakai:</b> klik + Tambah, atau Ubah / Hapus di tiap baris</span><span><b>Simpan:</b> otomatis di browser</span><span><b>Terhubung ke:</b> fungsi bisnis F1 - F8 (Phase B) dan paket kerja (Phase F)</span></div>";
     html += "<p class='ringkas-status' id='ringkasStatus'></p>";
@@ -81,7 +81,7 @@ function tampilkanStudioC() {
     html += "</tr></thead><tbody id='tabelAplikasi'></tbody></table></div>";
   }
   html += "</div>";
-  html += "<p class='kecil catatan-simpan'>Perubahan tersimpan otomatis di browser ini. <button class='link-reset' onclick='resetData()'>Reset ke data contoh</button></p>";
+  html += "<p class='kecil catatan-simpan'>Perubahan tersimpan otomatis di browser ini. <button class='link-reset' onclick='resetData()'>Kembalikan data contoh</button></p>";
 
   document.getElementById("isiTab").innerHTML = html;
   if (katalogAktif === "data") tampilkanTabelEntitas();
@@ -131,7 +131,7 @@ function bukaFormEntitas(id) {
   }
   var f = "";
   f += "<label>Nama entitas data *<input id='deNama' value='" + esc(d.nama) + "' placeholder='contoh: Mahasiswa'></label>";
-  f += "<label>Deskripsi<textarea id='deDeskripsi' rows='2' placeholder='atribut utama / isi data'>" + esc(d.deskripsi) + "</textarea></label>";
+  f += "<label>Deskripsi<textarea id='deDeskripsi' rows='2' placeholder='Data apa saja yang dicatat?'>" + esc(d.deskripsi) + "</textarea></label>";
   f += "<div class='dua'>";
   f += "<label>Komponen data logis<input id='deLogis' value='" + esc(d.logis) + "' placeholder='contoh: Data Induk Mahasiswa'></label>";
   f += "<label>Komponen data fisik<input id='deFisik' value='" + esc(d.fisik) + "' placeholder='contoh: PostgreSQL Portal Beasiswa'></label>";
@@ -147,7 +147,7 @@ function bukaFormEntitas(id) {
 function simpanEntitas() {
   var nama = document.getElementById("deNama").value.trim();
   if (nama === "") {
-    tampilPesan("pesanEntitas", "Nama entitas data wajib diisi.", true);
+    tampilPesan("pesanEntitas", "Isi nama entitas data dulu.", true);
     return;
   }
   var data = {
@@ -219,7 +219,7 @@ function tampilkanTabelAplikasi() {
     }
     isi += "<tr>";
     isi += "<td class='kode'>" + esc(a.id) + "</td>";
-    isi += "<td><b>" + esc(a.nama) + "</b><br><span class='kecil'>" + esc(a.logis) + (a.teknologi ? " &middot; " + esc(a.teknologi) : "") + "</span></td>";
+    isi += "<td><b>" + esc(a.nama) + "</b><br><span class='kecil'>" + esc(a.logis) + (a.teknologi ? " (" + esc(a.teknologi) + ")" : "") + "</span></td>";
     isi += "<td>" + esc(a.layanan) + "<br><span class='kecil'>Pemilik: " + esc(a.pemilik || "-") + "</span></td>";
     isi += "<td>" + (fungsiHtml || "-") + "</td>";
     isi += "<td class='kecil'>" + (a.data && a.data.length ? esc(a.data.join(", ")) : "-") + "</td>";
@@ -278,12 +278,12 @@ function bukaFormAplikasi(id) {
 function simpanAplikasi() {
   var nama = document.getElementById("appNama").value.trim();
   if (nama === "") {
-    tampilPesan("pesanAplikasi", "Nama aplikasi wajib diisi.", true);
+    tampilPesan("pesanAplikasi", "Isi nama aplikasi dulu.", true);
     return;
   }
   var fungsi = ambilCeklis("cekFungsi");
   if (fungsi.length === 0) {
-    tampilPesan("pesanAplikasi", "Pilih minimal satu fungsi bisnis yang didukung.", true);
+    tampilPesan("pesanAplikasi", "Pilih setidaknya satu fungsi bisnis.", true);
     return;
   }
   var app = {

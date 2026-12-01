@@ -3,7 +3,7 @@
 var urutanFase = ["prelim", "a", "b", "c", "d", "e", "f", "g"];
 
 // palet warna: "ungu" (senja) atau "hijau"
-var tema = localStorage.getItem("ucn_tema") || "ungu";
+var tema = "ungu"; // selalu dibuka dengan palet Sunset
 
 function terapkanTema() {
   document.body.classList.toggle("tema-hijau", tema === "hijau");
@@ -16,7 +16,6 @@ function terapkanTema() {
 
 function gantiTema(namaTema) {
   tema = namaTema;
-  localStorage.setItem("ucn_tema", tema);
   terapkanTema();
   // gambar SVG perlu digambar ulang dengan warna baru
   var posisi = window.scrollY;

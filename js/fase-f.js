@@ -54,9 +54,11 @@ function tampilkanStudioF() {
 
   // strategi
   html += "<div class='kartu'>";
+  html += "<div class='judul-dengan-ikon'>" + ikonFase("f", 58) + "<div>";
   html += "<p class='label-kecil'>Phase F - Implementation and Migration Plan</p>";
   html += "<h3>1. Implementation and Migration Strategy</h3>";
   html += "<p class='sub'>Arah implementasi dan pendekatan urutan (sequencing approach).</p>";
+  html += "</div></div>";
   html += "<textarea id='teksStrategi' rows='4'>" + esc(strategi) + "</textarea>";
   html += "<div class='aksi-form'><button class='tombol' onclick='simpanStrategi()'>Simpan Strategi</button><span class='pesan' id='pesanStrategi'></span></div>";
   html += "<div class='daftar-ta'>";
@@ -68,8 +70,8 @@ function tampilkanStudioF() {
 
   // form paket kerja
   html += "<div class='kartu'>";
-  html += "<div class='judul-artefak'><div><h3>2. Paket Kerja (Work Packages)</h3>";
-  html += "<p class='sub'>Tambah, ubah, atau hapus paket kerja beserta urutan dan dependensinya.</p></div>";
+  html += "<div class='judul-artefak'><div class='judul-dengan-ikon'>" + ikonFase("prelim", 58) + "<div><h3>2. Paket Kerja (Work Packages)</h3>";
+  html += "<p class='sub'>Tambah, ubah, atau hapus paket kerja beserta urutan dan dependensinya.</p></div></div>";
   html += "<span class='jumlah' id='jumlahPaket'></span></div>";
 
   html += "<div class='form-artefak' id='formPaket'>";
@@ -103,8 +105,8 @@ function tampilkanStudioF() {
 
   // gantt
   html += "<div class='kartu'>";
-  html += "<h3>3. Jadwal Implementasi (Roadmap)</h3>";
-  html += "<p class='sub'>Bulan 1 = Januari 2027. Warna batang menunjukkan Transition Architecture.</p>";
+  html += "<div class='judul-dengan-ikon'>" + ikonFase("e", 58) + "<div><h3>3. Jadwal Implementasi (Roadmap)</h3>";
+  html += "<p class='sub'>Bulan 1 = Januari 2027. Warna batang menunjukkan Transition Architecture.</p></div></div>";
   html += "<div id='gantt'></div>";
   html += "</div>";
 

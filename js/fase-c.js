@@ -46,9 +46,9 @@ function tampilkanStudioC() {
 
   // ---- katalog data ----
   html += "<div class='kartu'>";
-  html += "<div class='judul-artefak'><div><p class='label-kecil'>Phase C - Data Architecture</p>";
+  html += "<div class='judul-artefak'><div class='judul-dengan-ikon'>" + ikonFase("c", 58) + "<div><p class='label-kecil'>Phase C - Data Architecture</p>";
   html += "<h3>Data Entity / Data Component Catalog</h3>";
-  html += "<p class='sub'>Daftar entitas data beserta komponen data logis dan fisik tempat data disimpan (TOGAF 9.2, 31.6.4).</p></div>";
+  html += "<p class='sub'>Daftar entitas data beserta komponen data logis dan fisik tempat data disimpan (TOGAF 9.2, 31.6.4).</p></div></div>";
   html += "<span class='jumlah' id='jumlahEntitas'></span></div>";
 
   html += "<div class='form-artefak' id='formEntitas'>";
@@ -73,9 +73,9 @@ function tampilkanStudioC() {
 
   // ---- katalog aplikasi ----
   html += "<div class='kartu'>";
-  html += "<div class='judul-artefak'><div><p class='label-kecil'>Phase C - Application Architecture</p>";
+  html += "<div class='judul-artefak'><div class='judul-dengan-ikon'>" + ikonFase("b", 58) + "<div><p class='label-kecil'>Phase C - Application Architecture</p>";
   html += "<h3>Application Portfolio Catalog</h3>";
-  html += "<p class='sub'>Daftar aplikasi (komponen aplikasi logis dan fisik), layanan sistem informasi, fungsi bisnis yang didukung, dan statusnya (TOGAF 9.2, 31.6.5).</p></div>";
+  html += "<p class='sub'>Daftar aplikasi (komponen aplikasi logis dan fisik), layanan sistem informasi, fungsi bisnis yang didukung, dan statusnya (TOGAF 9.2, 31.6.5).</p></div></div>";
   html += "<span class='jumlah' id='jumlahAplikasi'></span></div>";
 
   html += "<div class='form-artefak'>";

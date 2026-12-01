@@ -4,73 +4,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TOGAF ADM Navigator - Sistem Beasiswa UCN</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
   <header class="topbar">
-    <div class="judul">
-      <span class="logo"><svg viewBox="0 0 40 40" width="38" height="38"><rect width="40" height="40" rx="9" fill="#468D8B"/><circle cx="28" cy="12" r="5" fill="#F6DAC0"/><polygon points="4,32 15,16 24,32" fill="#FEAF76"/><polygon points="15,16 19,32 24,32" fill="#e08f55"/><polygon points="16,32 26,20 36,32" fill="#DA6D58"/><polygon points="26,20 30,32 36,32" fill="#b2503e"/><rect y="31" width="40" height="9" rx="0" fill="#213843" opacity="0.5"/></svg></span>
-      <div>
-        <h1>TOGAF ADM Navigator</h1>
-        <p>Panduan TOGAF 9.2 dan studio artefak arsitektur</p>
-      </div>
+    <div class="topbar-dalam">
+      <a href="#beranda" class="judul">
+        <span class="logo"><svg viewBox="0 0 40 40" width="34" height="34"><rect width="40" height="40" rx="9" fill="#662249"/><circle cx="28" cy="12" r="5" fill="#E9BCB9"/><polygon points="4,32 15,16 24,32" fill="#ED9E59"/><polygon points="15,16 19,32 24,32" fill="#c97b3c"/><polygon points="16,32 26,20 36,32" fill="#A34054"/><polygon points="26,20 30,32 36,32" fill="#7d2c3e"/></svg></span>
+        <span>
+          <b>TOGAF ADM Navigator</b>
+          <small>Studi kasus: Sistem Beasiswa UCN</small>
+        </span>
+      </a>
     </div>
-    <div class="info-kasus">Studi kasus: <b>Sistem Beasiswa UCN</b></div>
+
+    <!-- navigasi fase -->
+    <nav class="stepper" id="menuFase">
+      <a href="#prelim" data-kode="prelim"><span class="bulat">P</span><span class="nama">Preliminary</span></a>
+      <a href="#a" data-kode="a"><span class="bulat">A</span><span class="nama">Vision</span></a>
+      <a href="#b" data-kode="b"><span class="bulat">B</span><span class="nama">Business</span></a>
+      <a href="#c" data-kode="c"><span class="bulat">C</span><span class="nama">Data &amp; Aplikasi</span><i class="titik-artefak" title="punya studio artefak"></i></a>
+      <a href="#d" data-kode="d"><span class="bulat">D</span><span class="nama">Technology</span></a>
+      <a href="#e" data-kode="e"><span class="bulat">E</span><span class="nama">Opportunities</span></a>
+      <a href="#f" data-kode="f"><span class="bulat">F</span><span class="nama">Migration</span><i class="titik-artefak" title="punya studio artefak"></i></a>
+      <a href="#g" data-kode="g"><span class="bulat">G</span><span class="nama">Governance</span></a>
+    </nav>
   </header>
 
-  <div class="wrapper">
-    <aside class="sidebar">
-      <div class="kotak-siklus">
-        <p class="label-kecil">Siklus ADM (klik fase)</p>
-        <svg viewBox="0 0 240 240" class="siklus" id="gambarSiklus">
-          <circle cx="120" cy="135" r="78" class="garis-siklus" />
-          <circle cx="120" cy="135" r="32" class="tengah" />
-          <text x="120" y="131" class="teks-tengah">Requirements</text>
-          <text x="120" y="142" class="teks-tengah">Management</text>
+  <main id="konten">
+    <!-- isi halaman dibuat oleh app.js -->
+  </main>
 
-          <a href="#prelim"><circle cx="120" cy="16" r="15" class="node" data-kode="prelim" /><text x="120" y="19" class="teks-node teks-prelim">Prelim</text></a>
-          <a href="#a"><circle cx="120" cy="57" r="18" class="node" data-kode="a" /><text x="120" y="61" class="teks-node">A</text></a>
-          <a href="#b"><circle cx="175" cy="80" r="18" class="node" data-kode="b" /><text x="175" y="84" class="teks-node">B</text></a>
-          <a href="#c"><circle cx="198" cy="135" r="18" class="node node-artefak" data-kode="c" /><text x="198" y="139" class="teks-node">C</text></a>
-          <a href="#d"><circle cx="175" cy="190" r="18" class="node" data-kode="d" /><text x="175" y="194" class="teks-node">D</text></a>
-          <a href="#e"><circle cx="120" cy="213" r="18" class="node" data-kode="e" /><text x="120" y="217" class="teks-node">E</text></a>
-          <a href="#f"><circle cx="65" cy="190" r="18" class="node node-artefak" data-kode="f" /><text x="65" y="194" class="teks-node">F</text></a>
-          <a href="#g"><circle cx="42" cy="135" r="18" class="node" data-kode="g" /><text x="42" y="139" class="teks-node">G</text></a>
-          <circle cx="65" cy="80" r="18" class="node node-mati" /><text x="65" y="84" class="teks-node teks-mati">H</text>
-        </svg>
-        <p class="ket-siklus"><span class="titik titik-artefak"></span> punya studio artefak &nbsp; <span class="titik titik-mati"></span> di luar cakupan</p>
+  <footer class="kaki">
+    Referensi: TOGAF Standard 9.2 &middot; Studi kasus fiktif untuk latihan &middot;
+    <button class="link-reset" id="btnReset">Reset data artefak ke contoh</button>
+  </footer>
+
+  <!-- popup form tambah/ubah -->
+  <div class="modal" id="modal" style="display:none">
+    <div class="modal-isi">
+      <div class="modal-kepala">
+        <h3 id="modalJudul">Form</h3>
+        <button class="tutup" onclick="tutupModal()" title="Tutup">&times;</button>
       </div>
-
-      <p class="label-kecil">Navigasi</p>
-      <nav id="menuFase">
-        <a href="#beranda" data-kode="beranda">Beranda &amp; Studi Kasus</a>
-        <a href="#prelim" data-kode="prelim">Preliminary<small>Persiapan kapabilitas arsitektur</small></a>
-        <a href="#a" data-kode="a">Phase A<small>Architecture Vision</small></a>
-        <a href="#b" data-kode="b">Phase B<small>Business Architecture</small></a>
-        <a href="#c" data-kode="c">Phase C <span class="tag">Artefak</span><small>Information Systems Architectures</small></a>
-        <a href="#d" data-kode="d">Phase D<small>Technology Architecture</small></a>
-        <a href="#e" data-kode="e">Phase E<small>Opportunities and Solutions</small></a>
-        <a href="#f" data-kode="f">Phase F <span class="tag">Artefak</span><small>Migration Planning</small></a>
-        <a href="#g" data-kode="g">Phase G<small>Implementation Governance</small></a>
-      </nav>
-
-      <div class="bawah-sidebar">
-        <p>Referensi: TOGAF Standard 9.2</p>
-        <button class="tombol-reset" id="btnReset">Reset data ke contoh</button>
-      </div>
-    </aside>
-
-    <main id="konten">
-      <!-- isi halaman dibuat oleh app.js -->
-    </main>
+      <div id="modalBody"></div>
+    </div>
   </div>
 
-  <script src="js/konten.js?v=2"></script>
-  <script src="js/contoh.js?v=2"></script>
-  <script src="js/visual.js?v=2"></script>
-  <script src="js/fase-c.js?v=2"></script>
-  <script src="js/fase-f.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/konten.js?v=5"></script>
+  <script src="js/contoh.js?v=5"></script>
+  <script src="js/visual.js?v=5"></script>
+  <script src="js/animasi.js?v=5"></script>
+  <script src="js/fase-c.js?v=5"></script>
+  <script src="js/fase-f.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>

@@ -9,6 +9,7 @@ var daftarEntitas = [];
 var daftarAplikasi = [];
 var idEditEntitas = null;   // null = mode tambah
 var idEditAplikasi = null;
+var katalogAktif = "data";  // "data" atau "aplikasi"
 
 var pilihanKlasifikasi = ["Publik", "Internal", "Rahasia", "Sangat Rahasia"];
 var pilihanStatus = ["Dipertahankan", "Dikembangkan", "Diganti", "Dihentikan", "Baru"];
@@ -39,106 +40,106 @@ function buatOpsi(pilihan, terpilih) {
   return html;
 }
 
+function ambilCeklis(idWadah) {
+  var hasil = [];
+  var kotak = document.querySelectorAll("#" + idWadah + " input:checked");
+  for (var i = 0; i < kotak.length; i++) hasil.push(kotak[i].value);
+  return hasil;
+}
+
+function gantiKatalog(nama) {
+  katalogAktif = nama;
+  tampilkanStudioC();
+}
+
 function tampilkanStudioC() {
   var html = "";
-  html += "<p class='info-studio'>Studio ini dipakai untuk mengisi artefak wajib Phase C. Data tersimpan otomatis di browser kamu. " +
-          "Entitas data (DE) dipakai oleh katalog aplikasi, dan aplikasi (APP) dipakai oleh paket kerja di Phase F.</p>";
+  html += "<div class='subtab-wrap'>";
+  html += "<button class='subtab " + (katalogAktif === "data" ? "subtab-aktif" : "") + "' onclick=\"gantiKatalog('data')\">Data Entity / Data Component Catalog <span>" + daftarEntitas.length + "</span></button>";
+  html += "<button class='subtab " + (katalogAktif === "aplikasi" ? "subtab-aktif" : "") + "' onclick=\"gantiKatalog('aplikasi')\">Application Portfolio Catalog <span>" + daftarAplikasi.length + "</span></button>";
+  html += "</div>";
 
-  // ---- katalog data ----
   html += "<div class='kartu'>";
-  html += "<div class='judul-artefak'><div class='judul-dengan-ikon'>" + ikonFase("c", 58) + "<div><p class='label-kecil'>Phase C - Data Architecture</p>";
-  html += "<h3>Data Entity / Data Component Catalog</h3>";
-  html += "<p class='sub'>Daftar entitas data beserta komponen data logis dan fisik tempat data disimpan (TOGAF 9.2, 31.6.4).</p></div></div>";
-  html += "<span class='jumlah' id='jumlahEntitas'></span></div>";
-
-  html += "<div class='form-artefak' id='formEntitas'>";
-  html += "<div class='grid-form'>";
-  html += "<label>Nama Entitas Data *<input id='deNama' placeholder='contoh: Mahasiswa'></label>";
-  html += "<label>Komponen Data Logis<input id='deLogis' placeholder='contoh: Data Induk Mahasiswa'></label>";
-  html += "<label>Komponen Data Fisik (penyimpanan)<input id='deFisik' placeholder='contoh: PostgreSQL Portal Beasiswa'></label>";
-  html += "<label>Pemilik Data<input id='dePemilik' placeholder='contoh: Subdit Beasiswa'></label>";
-  html += "<label>Klasifikasi Keamanan<select id='deKlasifikasi'>" + buatOpsi(pilihanKlasifikasi, "Internal") + "</select></label>";
-  html += "<label class='lebar'>Deskripsi<textarea id='deDeskripsi' rows='2' placeholder='atribut utama / isi data'></textarea></label>";
+  if (katalogAktif === "data") {
+    html += "<div class='kepala-artefak'><div>";
+    html += "<h3>Data Entity / Data Component Catalog</h3>";
+    html += "<p class='kecil'>Entitas data dan komponen data logis/fisik tempat data disimpan (TOGAF 9.2, 31.6.4).</p>";
+    html += "</div><button class='tombol' id='btnTambahEntitas' onclick='bukaFormEntitas(null)'>+ Tambah entitas</button></div>";
+    html += "<div class='scroll-tabel'><table class='tabel'><thead><tr>";
+    html += "<th>ID</th><th>Entitas data</th><th>Komponen logis</th><th>Komponen fisik (penyimpanan)</th><th>Pemilik</th><th>Klasifikasi</th><th>Dipakai oleh</th><th></th>";
+    html += "</tr></thead><tbody id='tabelEntitas'></tbody></table></div>";
+  } else {
+    html += "<div class='kepala-artefak'><div>";
+    html += "<h3>Application Portfolio Catalog</h3>";
+    html += "<p class='kecil'>Daftar aplikasi, fungsi bisnis yang didukung (dari Phase B), dan statusnya (TOGAF 9.2, 31.6.5).</p>";
+    html += "</div><button class='tombol' id='btnTambahAplikasi' onclick='bukaFormAplikasi(null)'>+ Tambah aplikasi</button></div>";
+    html += "<p class='ringkas-status' id='ringkasStatus'></p>";
+    html += "<div class='scroll-tabel'><table class='tabel'><thead><tr>";
+    html += "<th>ID</th><th>Aplikasi</th><th>Layanan sistem informasi</th><th>Fungsi bisnis</th><th>Data</th><th>Status</th><th></th>";
+    html += "</tr></thead><tbody id='tabelAplikasi'></tbody></table></div>";
+  }
   html += "</div>";
-  html += "<div class='aksi-form'>";
-  html += "<button class='tombol' id='btnSimpanEntitas' onclick='simpanEntitas()'>+ Tambah Entitas</button> ";
-  html += "<button class='tombol tombol-abu' id='btnBatalEntitas' onclick='batalEditEntitas()' style='display:none'>Batal</button>";
-  html += "<span class='pesan' id='pesanEntitas'></span>";
-  html += "</div></div>";
-
-  html += "<div class='scroll-tabel'><table class='tabel'><thead><tr>";
-  html += "<th>ID</th><th>Entitas Data</th><th>Deskripsi</th><th>Komponen Logis</th><th>Komponen Fisik</th><th>Pemilik</th><th>Klasifikasi</th><th>Dipakai oleh</th><th>Aksi</th>";
-  html += "</tr></thead><tbody id='tabelEntitas'></tbody></table></div>";
-  html += "</div>";
-
-  // ---- katalog aplikasi ----
-  html += "<div class='kartu'>";
-  html += "<div class='judul-artefak'><div class='judul-dengan-ikon'>" + ikonFase("b", 58) + "<div><p class='label-kecil'>Phase C - Application Architecture</p>";
-  html += "<h3>Application Portfolio Catalog</h3>";
-  html += "<p class='sub'>Daftar aplikasi (komponen aplikasi logis dan fisik), layanan sistem informasi, fungsi bisnis yang didukung, dan statusnya (TOGAF 9.2, 31.6.5).</p></div></div>";
-  html += "<span class='jumlah' id='jumlahAplikasi'></span></div>";
-
-  html += "<div class='form-artefak'>";
-  html += "<div class='grid-form'>";
-  html += "<label>Nama Aplikasi (komponen fisik) *<input id='appNama' placeholder='contoh: Portal Beasiswa UCN'></label>";
-  html += "<label>Komponen Aplikasi Logis<input id='appLogis' placeholder='contoh: Aplikasi Manajemen Beasiswa'></label>";
-  html += "<label>Layanan Sistem Informasi<input id='appLayanan' placeholder='layanan yang diberikan'></label>";
-  html += "<label>Status<select id='appStatus'>" + buatOpsi(pilihanStatus, "Baru") + "</select></label>";
-  html += "<label>Pemilik<input id='appPemilik' placeholder='unit pemilik'></label>";
-  html += "<label>Teknologi / Platform<input id='appTeknologi' placeholder='contoh: Laravel + PostgreSQL'></label>";
-  html += "</div>";
-  html += "<div class='grid-cek'>";
-  html += "<div><p class='label-cek'>Fungsi bisnis yang didukung (dari Phase B)</p><div id='cekFungsi'></div></div>";
-  html += "<div><p class='label-cek'>Entitas data yang dipakai (dari katalog di atas)</p><div id='cekData'></div></div>";
-  html += "</div>";
-  html += "<div class='aksi-form'>";
-  html += "<button class='tombol' id='btnSimpanAplikasi' onclick='simpanAplikasi()'>+ Tambah Aplikasi</button> ";
-  html += "<button class='tombol tombol-abu' id='btnBatalAplikasi' onclick='batalEditAplikasi()' style='display:none'>Batal</button>";
-  html += "<span class='pesan' id='pesanAplikasi'></span>";
-  html += "</div></div>";
-
-  html += "<div class='ringkas-status' id='ringkasStatus'></div>";
-  html += "<div class='scroll-tabel'><table class='tabel'><thead><tr>";
-  html += "<th>ID</th><th>Aplikasi</th><th>Layanan SI</th><th>Fungsi Bisnis</th><th>Status</th><th>Data</th><th>Pemilik / Teknologi</th><th>Aksi</th>";
-  html += "</tr></thead><tbody id='tabelAplikasi'></tbody></table></div>";
-  html += "</div>";
+  html += "<p class='kecil catatan-simpan'>Perubahan tersimpan otomatis di browser ini. Aplikasi (APP) di katalog ini dipakai lagi di Studio Artefak Phase F.</p>";
 
   document.getElementById("isiTab").innerHTML = html;
-  isiCeklisFungsi([]);
-  isiCeklisData([]);
-  tampilkanTabelEntitas();
-  tampilkanTabelAplikasi();
+  if (katalogAktif === "data") tampilkanTabelEntitas();
+  else tampilkanTabelAplikasi();
 }
 
 // ================= DATA ENTITY =================
 
+function aplikasiPemakai(idEntitas) {
+  var hasil = [];
+  for (var j = 0; j < daftarAplikasi.length; j++) {
+    if (daftarAplikasi[j].data && daftarAplikasi[j].data.indexOf(idEntitas) !== -1) hasil.push(daftarAplikasi[j].id);
+  }
+  return hasil;
+}
+
 function tampilkanTabelEntitas() {
+  var el = document.getElementById("tabelEntitas");
+  if (!el) return;
   var isi = "";
   if (daftarEntitas.length === 0) {
-    isi = "<tr><td colspan='9' class='kosong'>Belum ada entitas data. Isi form di atas lalu klik Tambah.</td></tr>";
+    isi = "<tr><td colspan='8' class='kosong'>Belum ada entitas data. Klik \"+ Tambah entitas\".</td></tr>";
   }
   for (var i = 0; i < daftarEntitas.length; i++) {
     var d = daftarEntitas[i];
-    // cari aplikasi yang memakai entitas ini
-    var dipakai = [];
-    for (var j = 0; j < daftarAplikasi.length; j++) {
-      if (daftarAplikasi[j].data && daftarAplikasi[j].data.indexOf(d.id) !== -1) dipakai.push(daftarAplikasi[j].id);
-    }
+    var dipakai = aplikasiPemakai(d.id);
     isi += "<tr>";
     isi += "<td class='kode'>" + esc(d.id) + "</td>";
-    isi += "<td><b>" + esc(d.nama) + "</b></td>";
-    isi += "<td>" + esc(d.deskripsi) + "</td>";
+    isi += "<td><b>" + esc(d.nama) + "</b><br><span class='kecil'>" + esc(d.deskripsi) + "</span></td>";
     isi += "<td>" + esc(d.logis) + "</td>";
     isi += "<td>" + esc(d.fisik) + "</td>";
     isi += "<td>" + esc(d.pemilik) + "</td>";
     isi += "<td><span class='label label-" + esc(d.klasifikasi).replace(" ", "-").toLowerCase() + "'>" + esc(d.klasifikasi) + "</span></td>";
     isi += "<td class='kecil'>" + (dipakai.length ? dipakai.join(", ") : "-") + "</td>";
-    isi += "<td class='aksi'><button class='btn-kecil' onclick=\"ubahEntitas('" + d.id + "')\">Ubah</button>";
+    isi += "<td class='aksi'><button class='btn-kecil' onclick=\"bukaFormEntitas('" + d.id + "')\">Ubah</button>";
     isi += "<button class='btn-kecil btn-hapus' onclick=\"hapusEntitas('" + d.id + "')\">Hapus</button></td>";
     isi += "</tr>";
   }
-  document.getElementById("tabelEntitas").innerHTML = isi;
-  document.getElementById("jumlahEntitas").innerText = daftarEntitas.length + " entitas";
+  el.innerHTML = isi;
+}
+
+function bukaFormEntitas(id) {
+  idEditEntitas = id;
+  var d = { nama: "", deskripsi: "", logis: "", fisik: "", pemilik: "", klasifikasi: "Internal" };
+  for (var i = 0; i < daftarEntitas.length; i++) {
+    if (daftarEntitas[i].id === id) d = daftarEntitas[i];
+  }
+  var f = "";
+  f += "<label>Nama entitas data *<input id='deNama' value='" + esc(d.nama) + "' placeholder='contoh: Mahasiswa'></label>";
+  f += "<label>Deskripsi<textarea id='deDeskripsi' rows='2' placeholder='atribut utama / isi data'>" + esc(d.deskripsi) + "</textarea></label>";
+  f += "<div class='dua'>";
+  f += "<label>Komponen data logis<input id='deLogis' value='" + esc(d.logis) + "' placeholder='contoh: Data Induk Mahasiswa'></label>";
+  f += "<label>Komponen data fisik<input id='deFisik' value='" + esc(d.fisik) + "' placeholder='contoh: PostgreSQL Portal Beasiswa'></label>";
+  f += "<label>Pemilik data<input id='dePemilik' value='" + esc(d.pemilik) + "' placeholder='contoh: Subdit Beasiswa'></label>";
+  f += "<label>Klasifikasi keamanan<select id='deKlasifikasi'>" + buatOpsi(pilihanKlasifikasi, d.klasifikasi) + "</select></label>";
+  f += "</div>";
+  f += "<p class='pesan' id='pesanEntitas'></p>";
+  f += "<div class='modal-tombol'><button class='tombol tombol-garis' onclick='tutupModal()'>Batal</button>";
+  f += "<button class='tombol' id='btnSimpanEntitas' onclick='simpanEntitas()'>Simpan</button></div>";
+  bukaModal(id === null ? "Tambah entitas data" : "Ubah " + id, f);
 }
 
 function simpanEntitas() {
@@ -156,10 +157,11 @@ function simpanEntitas() {
     klasifikasi: document.getElementById("deKlasifikasi").value
   };
 
+  var teks = "";
   if (idEditEntitas === null) {
     data.id = buatIdBaru(daftarEntitas, "DE-");
     daftarEntitas.push(data);
-    tampilPesan("pesanEntitas", "Entitas " + data.id + " ditambahkan dan disimpan.", false);
+    teks = "Entitas " + data.id + " ditambahkan.";
   } else {
     for (var i = 0; i < daftarEntitas.length; i++) {
       if (daftarEntitas[i].id === idEditEntitas) {
@@ -167,62 +169,23 @@ function simpanEntitas() {
         daftarEntitas[i] = data;
       }
     }
-    tampilPesan("pesanEntitas", "Perubahan " + idEditEntitas + " disimpan.", false);
+    teks = "Perubahan " + idEditEntitas + " disimpan.";
   }
 
   simpanKeStorage(KUNCI_DATA, daftarEntitas);
-  kosongkanFormEntitas();
-  tampilkanTabelEntitas();
-  isiCeklisData(ambilCeklis("cekData"));  // daftar pilihan data di form aplikasi ikut berubah
-}
-
-function ubahEntitas(id) {
-  var d = null;
-  for (var i = 0; i < daftarEntitas.length; i++) {
-    if (daftarEntitas[i].id === id) d = daftarEntitas[i];
-  }
-  if (!d) return;
-  idEditEntitas = id;
-  document.getElementById("deNama").value = d.nama;
-  document.getElementById("deDeskripsi").value = d.deskripsi;
-  document.getElementById("deLogis").value = d.logis;
-  document.getElementById("deFisik").value = d.fisik;
-  document.getElementById("dePemilik").value = d.pemilik;
-  document.getElementById("deKlasifikasi").value = d.klasifikasi;
-  document.getElementById("btnSimpanEntitas").innerText = "Simpan Perubahan " + id;
-  document.getElementById("btnBatalEntitas").style.display = "inline-block";
-  tampilPesan("pesanEntitas", "Sedang mengubah " + id, false);
-  document.getElementById("formEntitas").scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-function batalEditEntitas() {
-  kosongkanFormEntitas();
-  tampilPesan("pesanEntitas", "", false);
-}
-
-function kosongkanFormEntitas() {
   idEditEntitas = null;
-  document.getElementById("deNama").value = "";
-  document.getElementById("deDeskripsi").value = "";
-  document.getElementById("deLogis").value = "";
-  document.getElementById("deFisik").value = "";
-  document.getElementById("dePemilik").value = "";
-  document.getElementById("deKlasifikasi").value = "Internal";
-  document.getElementById("btnSimpanEntitas").innerText = "+ Tambah Entitas";
-  document.getElementById("btnBatalEntitas").style.display = "none";
+  tutupModal();
+  tampilkanStudioC();
+  tampilNotif(teks);
 }
 
 function hapusEntitas(id) {
-  var dipakai = [];
-  for (var j = 0; j < daftarAplikasi.length; j++) {
-    if (daftarAplikasi[j].data && daftarAplikasi[j].data.indexOf(id) !== -1) dipakai.push(daftarAplikasi[j].id);
-  }
+  var dipakai = aplikasiPemakai(id);
   var pesan = "Hapus entitas " + id + "?";
   if (dipakai.length > 0) pesan += "\nEntitas ini dipakai oleh " + dipakai.join(", ") + " dan akan dilepas dari aplikasi tersebut.";
   if (!confirm(pesan)) return;
 
   daftarEntitas = daftarEntitas.filter(function (d) { return d.id !== id; });
-  // lepas dari aplikasi
   for (var k = 0; k < daftarAplikasi.length; k++) {
     if (daftarAplikasi[k].data) {
       daftarAplikasi[k].data = daftarAplikasi[k].data.filter(function (x) { return x !== id; });
@@ -230,49 +193,19 @@ function hapusEntitas(id) {
   }
   simpanKeStorage(KUNCI_DATA, daftarEntitas);
   simpanKeStorage(KUNCI_APLIKASI, daftarAplikasi);
-  if (idEditEntitas === id) kosongkanFormEntitas();
-  tampilkanTabelEntitas();
-  tampilkanTabelAplikasi();
-  isiCeklisData(ambilCeklis("cekData"));
-  tampilPesan("pesanEntitas", "Entitas " + id + " dihapus.", false);
+  tampilkanStudioC();
+  tampilNotif("Entitas " + id + " dihapus.");
 }
 
 // ================= APLIKASI =================
 
-function isiCeklisFungsi(terpilih) {
-  var html = "";
-  for (var i = 0; i < fungsiBisnis.length; i++) {
-    var cek = terpilih.indexOf(fungsiBisnis[i]) !== -1 ? " checked" : "";
-    html += "<label class='cek'><input type='checkbox' value='" + fungsiBisnis[i] + "'" + cek + "> " + fungsiBisnis[i] + "</label>";
-  }
-  document.getElementById("cekFungsi").innerHTML = html;
-}
-
-function isiCeklisData(terpilih) {
-  var el = document.getElementById("cekData");
-  if (!el) return;
-  var html = "";
-  for (var i = 0; i < daftarEntitas.length; i++) {
-    var d = daftarEntitas[i];
-    var cek = terpilih.indexOf(d.id) !== -1 ? " checked" : "";
-    html += "<label class='cek'><input type='checkbox' value='" + esc(d.id) + "'" + cek + "> " + esc(d.id) + " " + esc(d.nama) + "</label>";
-  }
-  if (daftarEntitas.length === 0) html = "<p class='kecil'>Belum ada entitas data.</p>";
-  el.innerHTML = html;
-}
-
-function ambilCeklis(idWadah) {
-  var hasil = [];
-  var kotak = document.querySelectorAll("#" + idWadah + " input:checked");
-  for (var i = 0; i < kotak.length; i++) hasil.push(kotak[i].value);
-  return hasil;
-}
-
 function tampilkanTabelAplikasi() {
+  var el = document.getElementById("tabelAplikasi");
+  if (!el) return;
   var isi = "";
   var hitung = {};
   if (daftarAplikasi.length === 0) {
-    isi = "<tr><td colspan='8' class='kosong'>Belum ada aplikasi. Isi form di atas lalu klik Tambah.</td></tr>";
+    isi = "<tr><td colspan='7' class='kosong'>Belum ada aplikasi. Klik \"+ Tambah aplikasi\".</td></tr>";
   }
   for (var i = 0; i < daftarAplikasi.length; i++) {
     var a = daftarAplikasi[i];
@@ -280,30 +213,64 @@ function tampilkanTabelAplikasi() {
 
     var fungsiHtml = "";
     for (var j = 0; j < a.fungsi.length; j++) {
-      fungsiHtml += "<span class='chip'>" + esc(a.fungsi[j].split(" ")[0]) + "</span>";
+      fungsiHtml += "<span class='chip' title='" + esc(a.fungsi[j]) + "'>" + esc(a.fungsi[j]) + "</span>";
     }
     isi += "<tr>";
     isi += "<td class='kode'>" + esc(a.id) + "</td>";
-    isi += "<td><b>" + esc(a.nama) + "</b><br><span class='kecil'>" + esc(a.logis) + "</span></td>";
-    isi += "<td>" + esc(a.layanan) + "</td>";
+    isi += "<td><b>" + esc(a.nama) + "</b><br><span class='kecil'>" + esc(a.logis) + (a.teknologi ? " &middot; " + esc(a.teknologi) : "") + "</span></td>";
+    isi += "<td>" + esc(a.layanan) + "<br><span class='kecil'>Pemilik: " + esc(a.pemilik || "-") + "</span></td>";
     isi += "<td>" + (fungsiHtml || "-") + "</td>";
-    isi += "<td><span class='label status-" + esc(a.status).toLowerCase() + "'>" + esc(a.status) + "</span></td>";
     isi += "<td class='kecil'>" + (a.data && a.data.length ? esc(a.data.join(", ")) : "-") + "</td>";
-    isi += "<td class='kecil'>" + esc(a.pemilik) + "<br>" + esc(a.teknologi) + "</td>";
-    isi += "<td class='aksi'><button class='btn-kecil' onclick=\"ubahAplikasi('" + a.id + "')\">Ubah</button>";
+    isi += "<td><span class='label status-" + esc(a.status).toLowerCase() + "'>" + esc(a.status) + "</span></td>";
+    isi += "<td class='aksi'><button class='btn-kecil' onclick=\"bukaFormAplikasi('" + a.id + "')\">Ubah</button>";
     isi += "<button class='btn-kecil btn-hapus' onclick=\"hapusAplikasi('" + a.id + "')\">Hapus</button></td>";
     isi += "</tr>";
   }
-  document.getElementById("tabelAplikasi").innerHTML = isi;
-  document.getElementById("jumlahAplikasi").innerText = daftarAplikasi.length + " aplikasi";
+  el.innerHTML = isi;
 
-  // ringkasan status (baseline -> target)
-  var teks = "Ringkasan status: ";
   var bagian = [];
   for (var s = 0; s < pilihanStatus.length; s++) {
-    if (hitung[pilihanStatus[s]]) bagian.push(pilihanStatus[s] + " " + hitung[pilihanStatus[s]]);
+    if (hitung[pilihanStatus[s]]) bagian.push(hitung[pilihanStatus[s]] + " " + pilihanStatus[s].toLowerCase());
   }
-  document.getElementById("ringkasStatus").innerText = bagian.length ? teks + bagian.join(" · ") : "";
+  document.getElementById("ringkasStatus").innerText = bagian.length ? "Status: " + bagian.join(", ") : "";
+}
+
+function bukaFormAplikasi(id) {
+  idEditAplikasi = id;
+  var a = { nama: "", logis: "", layanan: "", fungsi: [], status: "Baru", pemilik: "", teknologi: "", data: [] };
+  for (var i = 0; i < daftarAplikasi.length; i++) {
+    if (daftarAplikasi[i].id === id) a = daftarAplikasi[i];
+  }
+  var f = "";
+  f += "<div class='dua'>";
+  f += "<label>Nama aplikasi (komponen fisik) *<input id='appNama' value='" + esc(a.nama) + "' placeholder='contoh: Portal Beasiswa UCN'></label>";
+  f += "<label>Komponen aplikasi logis<input id='appLogis' value='" + esc(a.logis) + "' placeholder='contoh: Aplikasi Manajemen Beasiswa'></label>";
+  f += "</div>";
+  f += "<label>Layanan sistem informasi<input id='appLayanan' value='" + esc(a.layanan) + "' placeholder='layanan yang diberikan aplikasi'></label>";
+  f += "<div class='dua'>";
+  f += "<label>Status<select id='appStatus'>" + buatOpsi(pilihanStatus, a.status) + "</select></label>";
+  f += "<label>Pemilik<input id='appPemilik' value='" + esc(a.pemilik) + "' placeholder='unit pemilik'></label>";
+  f += "</div>";
+  f += "<label>Teknologi / platform<input id='appTeknologi' value='" + esc(a.teknologi) + "' placeholder='contoh: Laravel + PostgreSQL'></label>";
+
+  f += "<p class='label-form'>Fungsi bisnis yang didukung * <span class='kecil'>(dari Phase B)</span></p><div id='cekFungsi' class='ceklis'>";
+  for (var k = 0; k < fungsiBisnis.length; k++) {
+    f += "<label class='cek'><input type='checkbox' value='" + fungsiBisnis[k] + "'" + (a.fungsi.indexOf(fungsiBisnis[k]) !== -1 ? " checked" : "") + "> " + fungsiBisnis[k] + "</label>";
+  }
+  f += "</div>";
+
+  f += "<p class='label-form'>Entitas data yang dipakai</p><div id='cekData' class='ceklis'>";
+  for (var m = 0; m < daftarEntitas.length; m++) {
+    var d = daftarEntitas[m];
+    f += "<label class='cek'><input type='checkbox' value='" + esc(d.id) + "'" + (a.data && a.data.indexOf(d.id) !== -1 ? " checked" : "") + "> " + esc(d.id) + " " + esc(d.nama) + "</label>";
+  }
+  if (daftarEntitas.length === 0) f += "<span class='kecil'>Belum ada entitas data.</span>";
+  f += "</div>";
+
+  f += "<p class='pesan' id='pesanAplikasi'></p>";
+  f += "<div class='modal-tombol'><button class='tombol tombol-garis' onclick='tutupModal()'>Batal</button>";
+  f += "<button class='tombol' id='btnSimpanAplikasi' onclick='simpanAplikasi()'>Simpan</button></div>";
+  bukaModal(id === null ? "Tambah aplikasi" : "Ubah " + id, f);
 }
 
 function simpanAplikasi() {
@@ -328,10 +295,11 @@ function simpanAplikasi() {
     data: ambilCeklis("cekData")
   };
 
+  var teks = "";
   if (idEditAplikasi === null) {
     app.id = buatIdBaru(daftarAplikasi, "APP-");
     daftarAplikasi.push(app);
-    tampilPesan("pesanAplikasi", "Aplikasi " + app.id + " ditambahkan dan disimpan.", false);
+    teks = "Aplikasi " + app.id + " ditambahkan.";
   } else {
     for (var i = 0; i < daftarAplikasi.length; i++) {
       if (daftarAplikasi[i].id === idEditAplikasi) {
@@ -339,53 +307,14 @@ function simpanAplikasi() {
         daftarAplikasi[i] = app;
       }
     }
-    tampilPesan("pesanAplikasi", "Perubahan " + idEditAplikasi + " disimpan.", false);
+    teks = "Perubahan " + idEditAplikasi + " disimpan.";
   }
 
   simpanKeStorage(KUNCI_APLIKASI, daftarAplikasi);
-  kosongkanFormAplikasi();
-  tampilkanTabelAplikasi();
-  tampilkanTabelEntitas(); // kolom "dipakai oleh" ikut berubah
-}
-
-function ubahAplikasi(id) {
-  var a = null;
-  for (var i = 0; i < daftarAplikasi.length; i++) {
-    if (daftarAplikasi[i].id === id) a = daftarAplikasi[i];
-  }
-  if (!a) return;
-  idEditAplikasi = id;
-  document.getElementById("appNama").value = a.nama;
-  document.getElementById("appLogis").value = a.logis;
-  document.getElementById("appLayanan").value = a.layanan;
-  document.getElementById("appStatus").value = a.status;
-  document.getElementById("appPemilik").value = a.pemilik;
-  document.getElementById("appTeknologi").value = a.teknologi;
-  isiCeklisFungsi(a.fungsi);
-  isiCeklisData(a.data || []);
-  document.getElementById("btnSimpanAplikasi").innerText = "Simpan Perubahan " + id;
-  document.getElementById("btnBatalAplikasi").style.display = "inline-block";
-  tampilPesan("pesanAplikasi", "Sedang mengubah " + id, false);
-  document.getElementById("appNama").scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-function batalEditAplikasi() {
-  kosongkanFormAplikasi();
-  tampilPesan("pesanAplikasi", "", false);
-}
-
-function kosongkanFormAplikasi() {
   idEditAplikasi = null;
-  document.getElementById("appNama").value = "";
-  document.getElementById("appLogis").value = "";
-  document.getElementById("appLayanan").value = "";
-  document.getElementById("appStatus").value = "Baru";
-  document.getElementById("appPemilik").value = "";
-  document.getElementById("appTeknologi").value = "";
-  isiCeklisFungsi([]);
-  isiCeklisData([]);
-  document.getElementById("btnSimpanAplikasi").innerText = "+ Tambah Aplikasi";
-  document.getElementById("btnBatalAplikasi").style.display = "none";
+  tutupModal();
+  tampilkanStudioC();
+  tampilNotif(teks);
 }
 
 function hapusAplikasi(id) {
@@ -404,15 +333,6 @@ function hapusAplikasi(id) {
   }
   simpanKeStorage(KUNCI_APLIKASI, daftarAplikasi);
   simpanKeStorage(KUNCI_PAKET, daftarPaket);
-  if (idEditAplikasi === id) kosongkanFormAplikasi();
-  tampilkanTabelAplikasi();
-  tampilkanTabelEntitas();
-  tampilPesan("pesanAplikasi", "Aplikasi " + id + " dihapus.", false);
-}
-
-function tampilPesan(idEl, teks, error) {
-  var el = document.getElementById(idEl);
-  if (!el) return;
-  el.innerText = teks;
-  el.className = error ? "pesan pesan-error" : "pesan";
+  tampilkanStudioC();
+  tampilNotif("Aplikasi " + id + " dihapus.");
 }

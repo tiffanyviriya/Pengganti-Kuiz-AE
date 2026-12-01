@@ -3,12 +3,12 @@
 
 // palet warna: atas (terang), kiri (asli), kanan (gelap)
 var warna = {
-  navy:  ["#3a5a68", "#213843", "#162a31"],
-  teal:  ["#8cc4ba", "#468D8B", "#2f6b6a"],
-  muda:  ["#b5ddd5", "#74B3A8", "#4f9387"],
-  krem:  ["#fdf0e3", "#F6DAC0", "#dcb994"],
-  peach: ["#ffd0a8", "#FEAF76", "#e08f55"],
-  coral: ["#f0947f", "#DA6D58", "#b2503e"]
+  navy:  ["#34305a", "#1B1931", "#100f20"],
+  teal:  ["#9a4a78", "#662249", "#44174E"],
+  muda:  ["#f6e0dd", "#E9BCB9", "#c9938f"],
+  krem:  ["#fbeeed", "#E9BCB9", "#cf9893"],
+  peach: ["#f6c493", "#ED9E59", "#c97b3c"],
+  coral: ["#c76476", "#A34054", "#7d2c3e"]
 };
 
 function poly(titik, isi) {
@@ -33,7 +33,7 @@ function jendela(cx, cy, s, u1, u2, v1, v2, isi) {
 }
 
 function bayangan(cx, cy, rx) {
-  return "<ellipse cx='" + cx + "' cy='" + cy + "' rx='" + rx + "' ry='" + (rx / 3.2) + "' fill='#213843' opacity='0.18'/>";
+  return "<ellipse cx='" + cx + "' cy='" + cy + "' rx='" + rx + "' ry='" + (rx / 3.2) + "' fill='#1B1931' opacity='0.18'/>";
 }
 
 // ---------- ikon 3D per fase ----------
@@ -46,19 +46,19 @@ function ikonFase(kode, ukuran) {
     g += kubus(50, 70, 34, 10, warna.krem);
     g += kubus(50, 58, 25, 10, warna.teal);
     g += kubus(50, 46, 16, 10, warna.peach);
-    g += "<line x1='50' y1='38' x2='50' y2='10' stroke='#213843' stroke-width='2.5'/>";
+    g += "<line x1='50' y1='38' x2='50' y2='10' stroke='#1B1931' stroke-width='2.5'/>";
     g += poly([[51, 10], [70, 16], [51, 22]], warna.coral[1]);
   } else if (kode === "a") {
     // gunung, bulan, dan bendera (visi)
     g += bayangan(50, 90, 38);
-    g += "<circle cx='76' cy='20' r='10' fill='#F6DAC0'/><circle cx='76' cy='20' r='14' fill='#F6DAC0' opacity='0.25'/>";
+    g += "<circle cx='76' cy='20' r='10' fill='#E9BCB9'/><circle cx='76' cy='20' r='14' fill='#E9BCB9' opacity='0.25'/>";
     g += kubus(50, 72, 40, 7, warna.muda);
     g += poly([[30, 72], [58, 38], [84, 74]], warna.peach[2]);
     g += poly([[30, 72], [58, 38], [60, 78]], warna.peach[1]);
     g += poly([[14, 74], [42, 26], [48, 82]], warna.coral[1]);
     g += poly([[48, 82], [42, 26], [70, 76]], warna.coral[2]);
-    g += poly([[42, 26], [36, 37], [41, 35], [45, 39], [48, 35]], "#F6DAC0");
-    g += "<line x1='42' y1='26' x2='42' y2='8' stroke='#213843' stroke-width='2'/>";
+    g += poly([[42, 26], [36, 37], [41, 35], [45, 39], [48, 35]], "#E9BCB9");
+    g += "<line x1='42' y1='26' x2='42' y2='8' stroke='#1B1931' stroke-width='2'/>";
     g += poly([[43, 8], [56, 12], [43, 16]], warna.navy[1]);
   } else if (kode === "b") {
     // gedung organisasi
@@ -66,12 +66,12 @@ function ikonFase(kode, ukuran) {
     g += kubus(38, 40, 17, 42, warna.navy);
     g += kubus(66, 58, 17, 24, warna.teal);
     for (var r = 0; r < 4; r++) {
-      g += jendela(38, 40, 17, 0.2, 0.45, 8 + r * 9, 13 + r * 9, "#FEAF76");
-      g += jendela(38, 40, 17, 0.6, 0.85, 8 + r * 9, 13 + r * 9, r % 2 ? "#F6DAC0" : "#FEAF76");
+      g += jendela(38, 40, 17, 0.2, 0.45, 8 + r * 9, 13 + r * 9, "#ED9E59");
+      g += jendela(38, 40, 17, 0.6, 0.85, 8 + r * 9, 13 + r * 9, r % 2 ? "#E9BCB9" : "#ED9E59");
     }
     for (var q = 0; q < 2; q++) {
-      g += jendela(66, 58, 17, 0.2, 0.45, 7 + q * 8, 12 + q * 8, "#F6DAC0");
-      g += jendela(66, 58, 17, 0.6, 0.85, 7 + q * 8, 12 + q * 8, "#F6DAC0");
+      g += jendela(66, 58, 17, 0.2, 0.45, 7 + q * 8, 12 + q * 8, "#E9BCB9");
+      g += jendela(66, 58, 17, 0.6, 0.85, 7 + q * 8, 12 + q * 8, "#E9BCB9");
     }
   } else if (kode === "c") {
     // database + jendela aplikasi
@@ -80,47 +80,47 @@ function ikonFase(kode, ukuran) {
     g += "<rect x='36' y='40' width='20' height='36' fill='" + warna.teal[2] + "'/>";
     g += "<ellipse cx='36' cy='76' rx='20' ry='8' fill='" + warna.teal[2] + "'/>";
     g += "<ellipse cx='36' cy='40' rx='20' ry='8' fill='" + warna.teal[0] + "'/>";
-    g += "<path d='M16 52 a20 8 0 0 0 40 0' fill='none' stroke='#b5ddd5' stroke-width='2'/>";
-    g += "<path d='M16 64 a20 8 0 0 0 40 0' fill='none' stroke='#b5ddd5' stroke-width='2'/>";
-    g += poly([[56, 22], [90, 38], [90, 70], [56, 54]], "#F6DAC0");
+    g += "<path d='M16 52 a20 8 0 0 0 40 0' fill='none' stroke='#f6e0dd' stroke-width='2'/>";
+    g += "<path d='M16 64 a20 8 0 0 0 40 0' fill='none' stroke='#f6e0dd' stroke-width='2'/>";
+    g += poly([[56, 22], [90, 38], [90, 70], [56, 54]], "#E9BCB9");
     g += poly([[56, 22], [90, 38], [90, 45], [56, 29]], warna.coral[1]);
     g += poly([[90, 38], [93, 37], [93, 69], [90, 70]], warna.krem[2]);
-    g += "<line x1='61' y1='36' x2='84' y2='47' stroke='#468D8B' stroke-width='3'/>";
-    g += "<line x1='61' y1='43' x2='78' y2='51' stroke='#74B3A8' stroke-width='3'/>";
-    g += "<line x1='61' y1='50' x2='84' y2='61' stroke='#74B3A8' stroke-width='3'/>";
+    g += "<line x1='61' y1='36' x2='84' y2='47' stroke='#662249' stroke-width='3'/>";
+    g += "<line x1='61' y1='43' x2='78' y2='51' stroke='#E9BCB9' stroke-width='3'/>";
+    g += "<line x1='61' y1='50' x2='84' y2='61' stroke='#E9BCB9' stroke-width='3'/>";
   } else if (kode === "d") {
     // rak server
     g += bayangan(50, 94, 30);
     g += kubus(50, 22, 24, 56, warna.navy);
     for (var k = 1; k <= 5; k++) {
       var v = k * 10;
-      g += "<line x1='" + (50 + 3) + "' y1='" + (22 + 12 - 1.5 + v) + "' x2='" + (50 + 21) + "' y2='" + (22 + 1.5 + v) + "' stroke='#3a5a68' stroke-width='3'/>";
-      g += "<circle cx='" + (50 + 6) + "' cy='" + (22 + 10.5 + v - 4) + "' r='1.8' fill='" + (k % 2 ? "#FEAF76" : "#74B3A8") + "'/>";
+      g += "<line x1='" + (50 + 3) + "' y1='" + (22 + 12 - 1.5 + v) + "' x2='" + (50 + 21) + "' y2='" + (22 + 1.5 + v) + "' stroke='#34305a' stroke-width='3'/>";
+      g += "<circle cx='" + (50 + 6) + "' cy='" + (22 + 10.5 + v - 4) + "' r='1.8' fill='" + (k % 2 ? "#ED9E59" : "#E9BCB9") + "'/>";
     }
     g += kubus(80, 80, 9, 6, warna.peach);
     g += kubus(20, 80, 9, 6, warna.muda);
   } else if (kode === "e") {
     // bola lampu ide
     g += bayangan(50, 94, 22);
-    g += "<line x1='50' y1='4' x2='50' y2='12' stroke='#FEAF76' stroke-width='3' stroke-linecap='round'/>";
-    g += "<line x1='20' y1='16' x2='26' y2='22' stroke='#FEAF76' stroke-width='3' stroke-linecap='round'/>";
-    g += "<line x1='80' y1='16' x2='74' y2='22' stroke='#FEAF76' stroke-width='3' stroke-linecap='round'/>";
-    g += "<line x1='12' y1='42' x2='20' y2='42' stroke='#FEAF76' stroke-width='3' stroke-linecap='round'/>";
-    g += "<line x1='88' y1='42' x2='80' y2='42' stroke='#FEAF76' stroke-width='3' stroke-linecap='round'/>";
-    g += "<circle cx='50' cy='42' r='24' fill='#DA6D58'/>";
-    g += "<circle cx='47' cy='39' r='21' fill='#FEAF76'/>";
-    g += "<circle cx='41' cy='33' r='8' fill='#ffe3c9'/>";
-    g += "<rect x='40' y='64' width='20' height='8' fill='#74B3A8'/>";
-    g += "<rect x='50' y='64' width='10' height='8' fill='#4f9387'/>";
-    g += "<rect x='41' y='72' width='18' height='6' fill='#468D8B'/>";
-    g += "<rect x='50' y='72' width='9' height='6' fill='#2f6b6a'/>";
-    g += "<rect x='44' y='78' width='12' height='5' rx='2' fill='#213843'/>";
+    g += "<line x1='50' y1='4' x2='50' y2='12' stroke='#ED9E59' stroke-width='3' stroke-linecap='round'/>";
+    g += "<line x1='20' y1='16' x2='26' y2='22' stroke='#ED9E59' stroke-width='3' stroke-linecap='round'/>";
+    g += "<line x1='80' y1='16' x2='74' y2='22' stroke='#ED9E59' stroke-width='3' stroke-linecap='round'/>";
+    g += "<line x1='12' y1='42' x2='20' y2='42' stroke='#ED9E59' stroke-width='3' stroke-linecap='round'/>";
+    g += "<line x1='88' y1='42' x2='80' y2='42' stroke='#ED9E59' stroke-width='3' stroke-linecap='round'/>";
+    g += "<circle cx='50' cy='42' r='24' fill='#A34054'/>";
+    g += "<circle cx='47' cy='39' r='21' fill='#ED9E59'/>";
+    g += "<circle cx='41' cy='33' r='8' fill='#fde2c6'/>";
+    g += "<rect x='40' y='64' width='20' height='8' fill='#E9BCB9'/>";
+    g += "<rect x='50' y='64' width='10' height='8' fill='#c9938f'/>";
+    g += "<rect x='41' y='72' width='18' height='6' fill='#662249'/>";
+    g += "<rect x='50' y='72' width='9' height='6' fill='#44174E'/>";
+    g += "<rect x='44' y='78' width='12' height='5' rx='2' fill='#1B1931'/>";
   } else if (kode === "f") {
     // papan jalan dengan pin (roadmap)
     g += bayangan(50, 94, 40);
     g += kubus(50, 64, 40, 8, warna.krem);
-    g += "<path d='M16 64 Q34 72 46 62 T84 62' fill='none' stroke='#468D8B' stroke-width='4' stroke-dasharray='6 4'/>";
-    var pin = [[24, 66, "#468D8B"], [50, 60, "#FEAF76"], [78, 62, "#DA6D58"]];
+    g += "<path d='M16 64 Q34 72 46 62 T84 62' fill='none' stroke='#662249' stroke-width='4' stroke-dasharray='6 4'/>";
+    var pin = [[24, 66, "#662249"], [50, 60, "#ED9E59"], [78, 62, "#A34054"]];
     for (var p = 0; p < pin.length; p++) {
       var x = pin[p][0], y = pin[p][1] - 4;
       g += poly([[x - 6, y - 16], [x + 6, y - 16], [x, y]], pin[p][2]);
@@ -130,10 +130,17 @@ function ikonFase(kode, ukuran) {
   } else if (kode === "g") {
     // perisai dengan centang
     g += bayangan(50, 94, 28);
-    g += "<path d='M54 12 L84 22 L84 50 C84 70 70 82 54 90 C38 82 24 70 24 50 L24 22 Z' fill='#162a31'/>";
-    g += "<path d='M50 8 L80 18 L80 46 C80 66 66 78 50 86 C34 78 20 66 20 46 L20 18 Z' fill='#468D8B'/>";
-    g += "<path d='M50 8 L80 18 L80 46 C80 66 66 78 50 86 Z' fill='#2f6b6a'/>";
-    g += "<path d='M34 46 L46 58 L68 34' fill='none' stroke='#F6DAC0' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/>";
+    g += "<path d='M54 12 L84 22 L84 50 C84 70 70 82 54 90 C38 82 24 70 24 50 L24 22 Z' fill='#100f20'/>";
+    g += "<path d='M50 8 L80 18 L80 46 C80 66 66 78 50 86 C34 78 20 66 20 46 L20 18 Z' fill='#662249'/>";
+    g += "<path d='M50 8 L80 18 L80 46 C80 66 66 78 50 86 Z' fill='#44174E'/>";
+    g += "<path d='M34 46 L46 58 L68 34' fill='none' stroke='#E9BCB9' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/>";
+  } else if (kode === "h") {
+    // panah melingkar (change management)
+    g += bayangan(50, 92, 26);
+    g += "<path d='M24 50 A26 26 0 0 1 70 32' fill='none' stroke='#A34054' stroke-width='9' stroke-linecap='round'/>";
+    g += poly([[62, 20], [80, 30], [64, 42]], "#A34054");
+    g += "<path d='M76 50 A26 26 0 0 1 30 68' fill='none' stroke='#ED9E59' stroke-width='9' stroke-linecap='round'/>";
+    g += poly([[38, 80], [20, 70], [36, 58]], "#ED9E59");
   } else {
     // beranda: rumah kecil
     g += bayangan(50, 92, 34);
@@ -142,67 +149,6 @@ function ikonFase(kode, ukuran) {
     g += poly([[50, 22], [78, 52], [50, 66]], warna.coral[2]);
   }
   return "<svg class='ikon3d' viewBox='0 0 100 100' width='" + ukuran + "' height='" + ukuran + "'>" + g + "</svg>";
-}
-
-// ---------- ikon kecil untuk judul bagian ----------
-function ikonBagian(jenis) {
-  var w = { tanya: warna.peach, tujuan: warna.coral, input: warna.teal, aktivitas: warna.navy, output: warna.muda, contoh: warna.peach, visual: warna.teal };
-  var c = w[jenis] || warna.teal;
-  var g = "<rect x='4' y='9' width='32' height='29' rx='7' fill='" + c[2] + "'/>";
-  g += "<rect x='4' y='4' width='32' height='29' rx='7' fill='" + c[1] + "'/>";
-  g += "<rect x='8' y='6' width='24' height='8' rx='4' fill='" + c[0] + "' opacity='0.55'/>";
-  var putih = jenis === "output" || jenis === "contoh" || jenis === "tanya" ? "#213843" : "#fff";
-  if (jenis === "tanya") g += "<text x='20' y='26' text-anchor='middle' font-size='18' font-weight='bold' fill='" + putih + "'>?</text>";
-  if (jenis === "tujuan") g += "<circle cx='20' cy='19' r='9' fill='none' stroke='#fff' stroke-width='2.5'/><circle cx='20' cy='19' r='3.5' fill='#fff'/>";
-  if (jenis === "input") g += "<path d='M20 8 V20 M14 15 L20 21 L26 15 M11 22 V28 H29 V22' fill='none' stroke='#fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/>";
-  if (jenis === "aktivitas") g += "<circle cx='12' cy='12' r='2' fill='#FEAF76'/><circle cx='12' cy='19' r='2' fill='#FEAF76'/><circle cx='12' cy='26' r='2' fill='#FEAF76'/><path d='M17 12 H29 M17 19 H29 M17 26 H26' stroke='#fff' stroke-width='2.5' stroke-linecap='round'/>";
-  if (jenis === "output") g += "<path d='M11 16 V28 H29 V16 M20 22 V8 M14 13 L20 7 L26 13' fill='none' stroke='" + putih + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/>";
-  if (jenis === "contoh") g += "<path d='M20 7 L23.5 14.5 L31.5 15.3 L25.5 20.7 L27.3 28.5 L20 24.4 L12.7 28.5 L14.5 20.7 L8.5 15.3 L16.5 14.5 Z' fill='" + putih + "'/>";
-  if (jenis === "visual") g += "<rect x='10' y='22' width='4' height='7' fill='#fff'/><rect x='18' y='16' width='4' height='13' fill='#fff'/><rect x='26' y='10' width='4' height='19' fill='#FEAF76'/>";
-  return "<svg class='ikon-bagian' viewBox='0 0 40 40' width='34' height='34'>" + g + "</svg>";
-}
-
-// ---------- ilustrasi pemandangan (seperti palet) ----------
-function heroLandskap() {
-  var s = "<svg class='hero-svg' viewBox='0 0 1000 340' preserveAspectRatio='xMidYMid slice'>";
-  s += "<defs><linearGradient id='langit' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#1c2f37'/><stop offset='0.55' stop-color='#2d5a5d'/><stop offset='1' stop-color='#468D8B'/></linearGradient>";
-  s += "<linearGradient id='laut' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#74B3A8'/><stop offset='1' stop-color='#213843'/></linearGradient></defs>";
-  s += "<rect width='1000' height='340' fill='url(#langit)'/>";
-  // bintang
-  var bintang = [[120, 40], [260, 70], [410, 30], [560, 60], [690, 25], [880, 80], [940, 30], [330, 110], [60, 120]];
-  for (var i = 0; i < bintang.length; i++) s += "<circle cx='" + bintang[i][0] + "' cy='" + bintang[i][1] + "' r='1.6' fill='#F6DAC0' opacity='0.7'/>";
-  // bulan
-  s += "<circle cx='790' cy='92' r='60' fill='#F6DAC0' opacity='0.12'/><circle cx='790' cy='92' r='38' fill='#F6DAC0'/>";
-  // gunung belakang
-  s += "<polygon points='0,230 120,150 230,205 360,120 480,200 600,140 720,210 850,130 1000,200 1000,260 0,260' fill='#F6DAC0' opacity='0.85'/>";
-  // gunung tengah
-  s += "<polygon points='0,250 90,175 170,240 300,160 420,250' fill='#FEAF76'/>";
-  s += "<polygon points='90,175 130,250 170,240' fill='#e08f55'/>";
-  s += "<polygon points='560,255 690,165 800,245 900,180 1000,240 1000,260 560,260' fill='#FEAF76'/>";
-  s += "<polygon points='690,165 740,255 800,245' fill='#e08f55'/>";
-  // gunung depan
-  s += "<polygon points='0,270 60,215 140,270' fill='#DA6D58'/><polygon points='60,215 100,270 140,270' fill='#b2503e'/>";
-  s += "<polygon points='250,270 330,200 430,270' fill='#DA6D58'/><polygon points='330,200 370,270 430,270' fill='#b2503e'/>";
-  s += "<polygon points='820,270 910,205 1000,262 1000,270' fill='#DA6D58'/><polygon points='910,205 950,270 1000,262' fill='#b2503e'/>";
-  // perahu layar kecil
-  s += "<polygon points='520,262 520,205 552,262' fill='#213843'/><polygon points='516,206 516,262 494,262' fill='#2b4652'/><polygon points='488,264 560,264 548,274 500,274' fill='#213843'/>";
-  // laut
-  s += "<rect y='270' width='1000' height='70' fill='url(#laut)'/>";
-  s += "<rect y='270' width='1000' height='2' fill='#b5ddd5' opacity='0.8'/>";
-  for (var j = 0; j < 6; j++) s += "<rect x='" + (80 + j * 150) + "' y='" + (285 + (j % 3) * 12) + "' width='" + (60 + (j % 2) * 40) + "' height='2' rx='1' fill='#b5ddd5' opacity='0.35'/>";
-  s += "<ellipse cx='790' cy='300' rx='26' ry='3' fill='#F6DAC0' opacity='0.4'/>";
-  s += "</svg>";
-  return s;
-}
-
-// gunung kecil untuk hiasan kepala halaman
-function hiasanGunung() {
-  return "<svg class='hiasan-gunung' viewBox='0 0 260 90' preserveAspectRatio='xMaxYMax meet'>" +
-    "<circle cx='206' cy='26' r='14' fill='#F6DAC0'/>" +
-    "<polygon points='40,90 110,30 170,90' fill='#FEAF76'/><polygon points='110,30 140,90 170,90' fill='#e08f55'/>" +
-    "<polygon points='120,90 190,42 260,90' fill='#DA6D58'/><polygon points='190,42 220,90 260,90' fill='#b2503e'/>" +
-    "<polygon points='110,30 100,40 108,38 113,44 118,38' fill='#F6DAC0'/>" +
-    "</svg>";
 }
 
 // ---------- diagram per fase ----------
@@ -294,9 +240,9 @@ function visualFase(kode) {
     h += "</div>";
   } else if (kode === "g") {
     h += "<div class='dua-kolom'>";
-    h += "<div class='kontrak'><svg viewBox='0 0 80 96' width='76' height='92'><rect x='10' y='10' width='60' height='80' rx='4' fill='#dcb994'/><rect x='6' y='6' width='60' height='80' rx='4' fill='#F6DAC0'/>" +
-         "<rect x='14' y='16' width='36' height='5' rx='2' fill='#468D8B'/><rect x='14' y='28' width='44' height='3' rx='1' fill='#74B3A8'/><rect x='14' y='35' width='40' height='3' rx='1' fill='#74B3A8'/><rect x='14' y='42' width='44' height='3' rx='1' fill='#74B3A8'/>" +
-         "<circle cx='50' cy='70' r='9' fill='#DA6D58'/><path d='M46 70 l3 3 l6 -6' stroke='#fff' stroke-width='2' fill='none'/><path d='M14 70 q6 -8 12 0 t12 0' stroke='#213843' stroke-width='1.5' fill='none'/></svg>" +
+    h += "<div class='kontrak'><svg viewBox='0 0 80 96' width='76' height='92'><rect x='10' y='10' width='60' height='80' rx='4' fill='#cf9893'/><rect x='6' y='6' width='60' height='80' rx='4' fill='#E9BCB9'/>" +
+         "<rect x='14' y='16' width='36' height='5' rx='2' fill='#662249'/><rect x='14' y='28' width='44' height='3' rx='1' fill='#E9BCB9'/><rect x='14' y='35' width='40' height='3' rx='1' fill='#E9BCB9'/><rect x='14' y='42' width='44' height='3' rx='1' fill='#E9BCB9'/>" +
+         "<circle cx='50' cy='70' r='9' fill='#A34054'/><path d='M46 70 l3 3 l6 -6' stroke='#fff' stroke-width='2' fill='none'/><path d='M14 70 q6 -8 12 0 t12 0' stroke='#1B1931' stroke-width='1.5' fill='none'/></svg>" +
          "<div><b>Architecture Contract</b><br>Tim arsitektur &harr; tim pengembang DSTI<br><span class='kecil'>Ruang lingkup WP-01 - WP-09, prinsip P1 - P5, jadwal review</span></div></div>";
     h += "<div><p class='judul-mini'>Checklist compliance review</p><ul class='checklist'>";
     h += "<li class='ok'>Semua login lewat SSO (P2)</li>";
@@ -310,7 +256,7 @@ function visualFase(kode) {
 }
 
 function kotakNode(x, y, w, h, teks, isi, warnaTeks) {
-  var s = "<rect x='" + (x + 3) + "' y='" + (y + 4) + "' width='" + w + "' height='" + h + "' rx='7' fill='#213843' opacity='0.18'/>";
+  var s = "<rect x='" + (x + 3) + "' y='" + (y + 4) + "' width='" + w + "' height='" + h + "' rx='7' fill='#1B1931' opacity='0.18'/>";
   s += "<rect x='" + x + "' y='" + y + "' width='" + w + "' height='" + h + "' rx='7' fill='" + isi + "'/>";
   var baris = teks.split("|");
   for (var i = 0; i < baris.length; i++) {
@@ -320,7 +266,7 @@ function kotakNode(x, y, w, h, teks, isi, warnaTeks) {
 }
 
 function garis(x1, y1, x2, y2, putus) {
-  return "<line x1='" + x1 + "' y1='" + y1 + "' x2='" + x2 + "' y2='" + y2 + "' stroke='" + (putus ? "#DA6D58" : "#468D8B") +
+  return "<line x1='" + x1 + "' y1='" + y1 + "' x2='" + x2 + "' y2='" + y2 + "' stroke='" + (putus ? "#A34054" : "#662249") +
          "' stroke-width='2.5'" + (putus ? " stroke-dasharray='6 5'" : "") + "/>";
 }
 
@@ -328,13 +274,13 @@ function diagramBaseline() {
   var s = "<svg class='diagram' viewBox='0 0 380 250'>";
   s += garis(85, 45, 190, 45, true) + garis(250, 45, 300, 110, true) + garis(85, 45, 80, 125, true) + garis(80, 145, 190, 190, true);
   s += garis(300, 130, 250, 190, true) + garis(80, 145, 190, 125, true);
-  s += kotakNode(20, 25, 120, 40, "Google Form|& Drive", "#74B3A8", "#213843");
-  s += kotakNode(180, 25, 110, 40, "Excel staf", "#FEAF76", "#213843");
-  s += kotakNode(20, 115, 120, 40, "Email", "#F6DAC0", "#213843");
-  s += kotakNode(250, 100, 110, 40, "SIAK", "#213843");
-  s += kotakNode(180, 175, 110, 40, "Sistem|Keuangan", "#468D8B");
-  s += kotakNode(158, 116, 74, 28, "SiBea", "#DA6D58");
-  s += "<text x='150' y='240' font-size='10' fill='#b2503e'>terisolasi, tanpa SSO</text>";
+  s += kotakNode(20, 25, 120, 40, "Google Form|& Drive", "#E9BCB9", "#1B1931");
+  s += kotakNode(180, 25, 110, 40, "Excel staf", "#ED9E59", "#1B1931");
+  s += kotakNode(20, 115, 120, 40, "Email", "#E9BCB9", "#1B1931");
+  s += kotakNode(250, 100, 110, 40, "SIAK", "#1B1931");
+  s += kotakNode(180, 175, 110, 40, "Sistem|Keuangan", "#662249");
+  s += kotakNode(158, 116, 74, 28, "SiBea", "#A34054");
+  s += "<text x='150' y='240' font-size='10' fill='#7d2c3e'>terisolasi, tanpa SSO</text>";
   s += "</svg>";
   return s;
 }
@@ -342,14 +288,14 @@ function diagramBaseline() {
 function diagramTarget() {
   var s = "<svg class='diagram' viewBox='0 0 380 250'>";
   s += garis(190, 125, 70, 45, false) + garis(190, 125, 310, 45, false) + garis(190, 125, 70, 205, false) + garis(190, 125, 310, 205, false) + garis(190, 125, 190, 215, false);
-  s += kotakNode(15, 25, 110, 40, "SSO UCN", "#213843");
-  s += kotakNode(255, 25, 110, 40, "SIAK (API)", "#213843");
-  s += kotakNode(15, 185, 110, 40, "Sistem|Keuangan", "#468D8B");
-  s += kotakNode(255, 185, 110, 40, "e-Persuratan", "#468D8B");
-  s += kotakNode(140, 200, 100, 34, "Dasbor Donor", "#74B3A8", "#213843");
-  s += kotakNode(120, 95, 140, 56, "Portal Beasiswa|UCN", "#FEAF76", "#213843");
-  s += "<text x='88' y='84' font-size='9.5' fill='#2f6b6a'>login</text><text x='262' y='84' font-size='9.5' fill='#2f6b6a'>IPK, status</text>";
-  s += "<text x='70' y='168' font-size='9.5' fill='#2f6b6a'>file SFTP</text><text x='262' y='168' font-size='9.5' fill='#2f6b6a'>data SK</text>";
+  s += kotakNode(15, 25, 110, 40, "SSO UCN", "#1B1931");
+  s += kotakNode(255, 25, 110, 40, "SIAK (API)", "#1B1931");
+  s += kotakNode(15, 185, 110, 40, "Sistem|Keuangan", "#662249");
+  s += kotakNode(255, 185, 110, 40, "e-Persuratan", "#662249");
+  s += kotakNode(140, 200, 100, 34, "Dasbor Donor", "#E9BCB9", "#1B1931");
+  s += kotakNode(120, 95, 140, 56, "Portal Beasiswa|UCN", "#ED9E59", "#1B1931");
+  s += "<text x='88' y='84' font-size='9.5' fill='#44174E'>login</text><text x='262' y='84' font-size='9.5' fill='#44174E'>IPK, status</text>";
+  s += "<text x='70' y='168' font-size='9.5' fill='#44174E'>file SFTP</text><text x='262' y='168' font-size='9.5' fill='#44174E'>data SK</text>";
   s += "</svg>";
   return s;
 }
@@ -365,9 +311,9 @@ function diagramStack() {
   for (var i = lapis.length - 1; i >= 0; i--) {
     var cy = 40 + i * 52;
     s += kubus(90, cy, 70, 16, lapis[i][2]);
-    s += "<line x1='162' y1='" + (cy + 8) + "' x2='185' y2='" + (cy + 8) + "' stroke='#9aa8ad' stroke-width='1.5'/>";
-    s += "<text x='190' y='" + (cy + 5) + "' font-size='12' font-weight='bold' fill='#213843'>" + lapis[i][0] + "</text>";
-    s += "<text x='190' y='" + (cy + 20) + "' font-size='10.5' fill='#4b5d63'>" + lapis[i][1] + "</text>";
+    s += "<line x1='162' y1='" + (cy + 8) + "' x2='185' y2='" + (cy + 8) + "' stroke='#b9a9b8' stroke-width='1.5'/>";
+    s += "<text x='190' y='" + (cy + 5) + "' font-size='12' font-weight='bold' fill='#1B1931'>" + lapis[i][0] + "</text>";
+    s += "<text x='190' y='" + (cy + 20) + "' font-size='10.5' fill='#6a5d70'>" + lapis[i][1] + "</text>";
   }
   s += "</svg>";
   return s;
@@ -375,16 +321,16 @@ function diagramStack() {
 
 function diagramRoadmap() {
   var s = "<svg class='diagram roadmap' viewBox='0 0 760 150'>";
-  s += "<path d='M20 110 C140 40 220 140 340 80 S560 30 740 90' fill='none' stroke='#F6DAC0' stroke-width='22' stroke-linecap='round'/>";
+  s += "<path d='M20 110 C140 40 220 140 340 80 S560 30 740 90' fill='none' stroke='#E9BCB9' stroke-width='22' stroke-linecap='round'/>";
   s += "<path d='M20 110 C140 40 220 140 340 80 S560 30 740 90' fill='none' stroke='#fff' stroke-width='2.5' stroke-dasharray='10 8'/>";
-  var pin = [[40, 98, "#468D8B", "Mulai", "Jan 2027"], [330, 82, "#468D8B", "TA-1", "Bulan 7"], [520, 54, "#FEAF76", "TA-2", "Bulan 10"], [720, 82, "#DA6D58", "Target", "Bulan 12"]];
+  var pin = [[40, 98, "#662249", "Mulai", "Jan 2027"], [330, 82, "#662249", "TA-1", "Bulan 7"], [520, 54, "#ED9E59", "TA-2", "Bulan 10"], [720, 82, "#A34054", "Target", "Bulan 12"]];
   for (var i = 0; i < pin.length; i++) {
     var x = pin[i][0], y = pin[i][1];
-    s += "<ellipse cx='" + x + "' cy='" + (y + 4) + "' rx='9' ry='3' fill='#213843' opacity='0.25'/>";
+    s += "<ellipse cx='" + x + "' cy='" + (y + 4) + "' rx='9' ry='3' fill='#1B1931' opacity='0.25'/>";
     s += "<path d='M" + x + " " + y + " L" + (x - 9) + " " + (y - 16) + " A11 11 0 1 1 " + (x + 9) + " " + (y - 16) + " Z' fill='" + pin[i][2] + "'/>";
     s += "<circle cx='" + x + "' cy='" + (y - 22) + "' r='4' fill='#fff'/>";
-    s += "<text x='" + x + "' y='" + (y - 40) + "' text-anchor='middle' font-size='12' font-weight='bold' fill='#213843'>" + pin[i][3] + "</text>";
-    s += "<text x='" + x + "' y='" + (y + 20) + "' text-anchor='middle' font-size='10' fill='#4b5d63'>" + pin[i][4] + "</text>";
+    s += "<text x='" + x + "' y='" + (y - 40) + "' text-anchor='middle' font-size='12' font-weight='bold' fill='#1B1931'>" + pin[i][3] + "</text>";
+    s += "<text x='" + x + "' y='" + (y + 20) + "' text-anchor='middle' font-size='10' fill='#6a5d70'>" + pin[i][4] + "</text>";
   }
   s += "</svg>";
   return s;

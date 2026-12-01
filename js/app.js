@@ -185,7 +185,10 @@ function tampilkanHalaman() {
   }
 
   var fase = cariFase(kode);
-  if (fase === null) {
+  if (kode === "referensi") {
+    filterReferensi = "semua";
+    tampilkanReferensi();
+  } else if (fase === null) {
     tampilkanBeranda();
   } else {
     tampilkanFase(fase);

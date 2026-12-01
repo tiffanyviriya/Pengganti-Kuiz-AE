@@ -51,23 +51,25 @@ function tampilkanStudioF() {
   var html = "";
 
   html += "<div class='kartu kartu-judul-f'>";
+  html += "<div class='kepala-artefak-kiri'>" + ikon3D("kalender", 64) + "<div>";
   html += "<h3>Implementation and Migration Plan <span class='badge-wajib'>Wajib</span></h3>";
   html += "<p class='kecil'>Rencana ini mencatat pekerjaan yang perlu dilakukan, kapan dikerjakan, dan pekerjaan mana yang harus selesai lebih dulu (TOGAF 9.2, 32.2.14).</p>";
+  html += "</div></div>";
   html += "<div class='info-artefak'><span><b>Cara pakai:</b> klik + Tambah paket kerja, atau Ubah / Hapus di tiap baris</span><span><b>Simpan:</b> otomatis di browser</span><span><b>Terhubung ke:</b> Application Portfolio Catalog (Phase C)</span></div>";
   html += "</div>";
 
   // 1. strategi
   html += "<div class='kartu'>";
-  html += "<div class='kepala-artefak'><div><h3>1. Implementation and Migration Strategy</h3>";
-  html += "</div>";
+  html += "<div class='kepala-artefak'><div class='kepala-artefak-kiri'>" + ikon3D("kompas", 46) + "<div><h3>1. Implementation and Migration Strategy</h3>";
+  html += "</div></div>";
   html += "<button class='tombol tombol-garis' onclick='bukaFormStrategi()'>Ubah strategi</button></div>";
   html += "<p class='teks-strategi' id='teksStrategiTampil'>" + esc(strategi) + "</p>";
   html += "</div>";
 
   // 2. paket kerja
   html += "<div class='kartu'>";
-  html += "<div class='kepala-artefak'><div><h3>2. Paket kerja (work packages)</h3>";
-  html += "<p class='kecil'>Pilih aplikasi untuk tiap paket kerja dari katalog di Phase C.</p></div>";
+  html += "<div class='kepala-artefak'><div class='kepala-artefak-kiri'>" + ikon3D("kotak", 46) + "<div><h3>2. Paket kerja (work packages)</h3>";
+  html += "<p class='kecil'>Pilih aplikasi untuk tiap paket kerja dari katalog di Phase C.</p></div></div>";
   html += "<button class='tombol' id='btnTambahPaket' onclick='bukaFormPaket(null)'>+ Tambah paket kerja</button></div>";
   html += "<div class='ringkasan-f'><span id='ringkasanBiaya'></span><span id='peringatan'></span></div>";
   html += "<div class='scroll-tabel'><table class='tabel'><thead><tr>";
@@ -77,7 +79,7 @@ function tampilkanStudioF() {
 
   // 3. jadwal
   html += "<div class='kartu'>";
-  html += "<h3>3. Jadwal implementasi</h3>";
+  html += judulIkon("h3", "tangga", "3. Jadwal implementasi");
   html += "<p class='kecil'>Jadwal dimulai pada Januari 2027. ";
   html += "<span class='leg'><i class='ta-1'></i>" + namaTA["TA-1"] + "</span>";
   html += "<span class='leg'><i class='ta-2'></i>" + namaTA["TA-2"] + "</span>";
@@ -141,7 +143,7 @@ function tampilkanTabelPaket() {
   document.getElementById("tabelPaket").innerHTML = isi;
 
   var sisa = ANGGARAN - total;
-  var teks = "Total biaya <b>Rp" + total + " jt</b> dari anggaran Rp" + ANGGARAN + " jt";
+  var teks = ikon3D("koin", 30) + " Total biaya <b>Rp" + total + " jt</b> dari anggaran Rp" + ANGGARAN + " jt";
   if (sisa < 0) teks += " <span class='merah'>(lebih Rp" + (-sisa) + " jt)</span>";
   document.getElementById("ringkasanBiaya").innerHTML = teks;
 }
@@ -164,9 +166,9 @@ function cekDependensi() {
   }
   var el = document.getElementById("peringatan");
   if (daftarMasalah.length === 0) {
-    el.innerHTML = "<span class='ok'>Dependensi aman</span>";
+    el.innerHTML = "<span class='ok'>" + ikon3D("cek", 26) + " Dependensi aman</span>";
   } else {
-    el.innerHTML = "<span class='warning'>Ada " + daftarMasalah.length + " masalah dependensi</span>" +
+    el.innerHTML = "<span class='warning'>" + ikon3D("peringatan", 26) + " Ada " + daftarMasalah.length + " masalah dependensi</span>" +
       "<div class='kotak-warning'>" + buatList(daftarMasalah.map(esc)) + "</div>";
   }
 }

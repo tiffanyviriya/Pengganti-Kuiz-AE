@@ -168,6 +168,162 @@ function ikonFase(kode, ukuran) {
   return warnaTema("<svg class='ikon3d' viewBox='0 0 100 100' width='" + ukuran + "' height='" + ukuran + "'>" + g + "</svg>");
 }
 
+// ---------- set ikon 3D tambahan (untuk menu, judul bagian, artefak) ----------
+
+function silinder(cx, cy, rx, ry, h, w) {
+  var s = "<ellipse cx='" + cx + "' cy='" + (cy + h) + "' rx='" + rx + "' ry='" + ry + "' fill='" + w[1] + "'/>";
+  s += "<path d='M" + cx + " " + (cy + h) + " L" + (cx + rx) + " " + (cy + h) + " A" + rx + " " + ry + " 0 0 1 " + cx + " " + (cy + h + ry) + " Z' fill='" + w[2] + "'/>";
+  s += "<rect x='" + (cx - rx) + "' y='" + cy + "' width='" + rx + "' height='" + h + "' fill='" + w[1] + "'/>";
+  s += "<rect x='" + cx + "' y='" + cy + "' width='" + rx + "' height='" + h + "' fill='" + w[2] + "'/>";
+  s += "<ellipse cx='" + cx + "' cy='" + cy + "' rx='" + rx + "' ry='" + ry + "' fill='" + w[0] + "'/>";
+  return s;
+}
+
+function bintangPoin(cx, cy, r1, r2) {
+  var titik = [];
+  for (var i = 0; i < 10; i++) {
+    var r = i % 2 === 0 ? r1 : r2;
+    var a = -Math.PI / 2 + i * Math.PI / 5;
+    titik.push([Math.round((cx + r * Math.cos(a)) * 10) / 10, Math.round((cy + r * Math.sin(a)) * 10) / 10]);
+  }
+  return titik;
+}
+
+function ikon3D(nama, ukuran) {
+  ukuran = ukuran || 40;
+  var g = "";
+  if (nama === "rumah") {
+    g += bayangan(50, 92, 34);
+    g += kubus(50, 54, 26, 24, warna.krem);
+    g += jendela(50, 54, 26, 0.5, 0.78, 10, 24, warna.navy[1]);
+    g += poly([[56, 72], [68, 66], [68, 74], [56, 80]], warna.peach[1]);
+    g += kubus(63, 30, 4, 10, warna.navy);
+    g += poly([[22, 55], [50, 20], [50, 69]], warna.coral[1]);
+    g += poly([[50, 20], [78, 55], [50, 69]], warna.coral[2]);
+  } else if (nama === "target") {
+    g += bayangan(50, 90, 32);
+    g += "<ellipse cx='50' cy='68' rx='32' ry='14' fill='" + warna.coral[2] + "'/><ellipse cx='50' cy='63' rx='32' ry='14' fill='" + warna.coral[1] + "'/>";
+    g += "<ellipse cx='50' cy='58' rx='22' ry='9.5' fill='" + warna.krem[2] + "'/><ellipse cx='50' cy='54' rx='22' ry='9.5' fill='" + warna.krem[0] + "'/>";
+    g += "<ellipse cx='50' cy='50' rx='11' ry='5' fill='" + warna.coral[2] + "'/><ellipse cx='50' cy='46' rx='11' ry='5' fill='" + warna.coral[1] + "'/>";
+    g += "<line x1='50' y1='46' x2='80' y2='12' stroke='" + warna.navy[1] + "' stroke-width='4' stroke-linecap='round'/>";
+    g += poly([[78, 8], [90, 6], [84, 18]], warna.peach[1]);
+  } else if (nama === "input") {
+    g += bayangan(50, 92, 36);
+    g += kubus(50, 62, 32, 14, warna.teal);
+    g += poly([[50, 53], [72, 62], [50, 71], [28, 62]], warna.teal[2]);
+    g += "<rect x='43' y='8' width='14' height='30' rx='2' fill='" + warna.peach[1] + "'/><rect x='50' y='8' width='7' height='30' fill='" + warna.peach[2] + "'/>";
+    g += poly([[32, 36], [68, 36], [50, 60]], warna.peach[1]) + poly([[50, 36], [68, 36], [50, 60]], warna.peach[2]);
+  } else if (nama === "tangga") {
+    g += bayangan(52, 92, 38);
+    g += kubus(26, 64, 13, 14, warna.muda);
+    g += kubus(50, 52, 13, 28, warna.teal);
+    g += kubus(74, 38, 13, 44, warna.peach);
+    g += "<line x1='74' y1='38' x2='74' y2='10' stroke='" + warna.navy[1] + "' stroke-width='2.5'/>";
+    g += poly([[75, 10], [90, 15], [75, 20]], warna.coral[1]);
+  } else if (nama === "kotak") {
+    g += bayangan(50, 94, 32);
+    g += kubus(50, 46, 28, 30, warna.krem);
+    g += poly([[39.6, 37.2], [67.6, 51.2], [60.4, 54.8], [32.4, 40.8]], warna.peach[1]);
+    g += poly([[60.4, 54.8], [67.6, 51.2], [67.6, 81.2], [60.4, 84.8]], warna.peach[2]);
+    g += poly([[50, 2], [62, 16], [55, 16], [55, 26], [45, 26], [45, 16], [38, 16]], warna.teal[1]);
+  } else if (nama === "bintang") {
+    g += bayangan(50, 92, 28);
+    g += poly(bintangPoin(53, 52, 36, 15), warna.peach[2]);
+    g += poly(bintangPoin(50, 48, 36, 15), warna.peach[1]);
+    g += poly(bintangPoin(46, 42, 12, 5), warna.krem[0]);
+    g += "<circle cx='84' cy='18' r='3' fill='" + warna.coral[1] + "'/><circle cx='16' cy='76' r='2.5' fill='" + warna.teal[1] + "'/>";
+  } else if (nama === "rantai") {
+    g += bayangan(50, 90, 30);
+    g += "<ellipse cx='36' cy='54' rx='20' ry='12' transform='rotate(-30 36 54)' fill='none' stroke='" + warna.teal[2] + "' stroke-width='10'/>";
+    g += "<ellipse cx='36' cy='51' rx='20' ry='12' transform='rotate(-30 36 51)' fill='none' stroke='" + warna.teal[1] + "' stroke-width='8'/>";
+    g += "<ellipse cx='64' cy='46' rx='20' ry='12' transform='rotate(-30 64 46)' fill='none' stroke='" + warna.peach[2] + "' stroke-width='10'/>";
+    g += "<ellipse cx='64' cy='43' rx='20' ry='12' transform='rotate(-30 64 43)' fill='none' stroke='" + warna.peach[1] + "' stroke-width='8'/>";
+  } else if (nama === "kalender") {
+    g += bayangan(52, 94, 34);
+    g += poly([[78, 24], [85, 29], [85, 89], [78, 84]], warna.krem[2]) + poly([[22, 84], [78, 84], [85, 89], [29, 89]], warna.krem[2]);
+    g += "<rect x='22' y='24' width='56' height='60' rx='4' fill='" + warna.krem[0] + "'/>";
+    g += "<rect x='22' y='24' width='56' height='16' rx='4' fill='" + warna.coral[1] + "'/>";
+    g += "<rect x='33' y='14' width='6' height='16' rx='3' fill='" + warna.navy[1] + "'/><rect x='61' y='14' width='6' height='16' rx='3' fill='" + warna.navy[1] + "'/>";
+    for (var r = 0; r < 3; r++) {
+      for (var c = 0; c < 4; c++) {
+        var isi = (r === 1 && c === 2) ? warna.peach[1] : warna.krem[1];
+        g += "<rect x='" + (28 + c * 12) + "' y='" + (46 + r * 12) + "' width='8' height='8' rx='1.5' fill='" + isi + "'/>";
+      }
+    }
+  } else if (nama === "katalog-data") {
+    g += bayangan(50, 94, 32);
+    g += silinder(50, 64, 28, 10, 12, warna.teal);
+    g += silinder(50, 46, 28, 10, 12, warna.muda);
+    g += silinder(50, 28, 28, 10, 12, warna.peach);
+    g += "<ellipse cx='50' cy='28' rx='14' ry='5' fill='" + warna.peach[2] + "' opacity='0.5'/>";
+  } else if (nama === "katalog-app") {
+    g += bayangan(50, 92, 36);
+    var lapis = [warna.teal, warna.muda, warna.peach];
+    for (var k = 0; k < 3; k++) {
+      var cy = 70 - k * 18;
+      g += kubus(50, cy, 34, 5, lapis[k]);
+    }
+    g += poly([[50, 26], [62, 32], [50, 38], [38, 32]], warna.coral[1]);
+    g += poly([[66, 34], [76, 39], [66, 44], [56, 39]], warna.navy[1]);
+    g += poly([[34, 34], [44, 39], [34, 44], [24, 39]], warna.teal[1]);
+  } else if (nama === "kompas") {
+    g += bayangan(50, 90, 34);
+    g += "<ellipse cx='50' cy='64' rx='34' ry='16' fill='" + warna.navy[2] + "'/><rect x='16' y='56' width='68' height='8' fill='" + warna.navy[1] + "'/>";
+    g += "<ellipse cx='50' cy='56' rx='34' ry='16' fill='" + warna.krem[0] + "'/>";
+    g += "<ellipse cx='50' cy='56' rx='26' ry='12' fill='none' stroke='" + warna.krem[2] + "' stroke-width='2'/>";
+    g += poly([[50, 44], [56, 56], [50, 56]], warna.coral[1]) + poly([[50, 44], [44, 56], [50, 56]], warna.coral[2]);
+    g += poly([[50, 68], [56, 56], [50, 56]], warna.navy[1]) + poly([[50, 68], [44, 56], [50, 56]], warna.navy[0]);
+    g += "<circle cx='50' cy='56' r='2.5' fill='" + warna.peach[1] + "'/>";
+  } else if (nama === "koin") {
+    g += bayangan(50, 92, 34);
+    g += silinder(36, 66, 20, 8, 8, warna.peach);
+    g += silinder(36, 54, 20, 8, 8, warna.peach);
+    g += silinder(36, 42, 20, 8, 8, warna.peach);
+    g += silinder(66, 66, 20, 8, 8, warna.peach);
+    g += silinder(66, 54, 20, 8, 8, warna.peach);
+    g += "<ellipse cx='36' cy='42' rx='11' ry='4' fill='none' stroke='" + warna.peach[2] + "' stroke-width='2'/>";
+    g += "<ellipse cx='66' cy='54' rx='11' ry='4' fill='none' stroke='" + warna.peach[2] + "' stroke-width='2'/>";
+  } else if (nama === "dokumen") {
+    g += bayangan(50, 92, 32);
+    g += kubus(54, 66, 30, 4, warna.krem);
+    g += kubus(50, 56, 30, 4, warna.muda);
+    g += kubus(46, 46, 30, 4, warna.krem);
+    g += "<line x1='34' y1='42' x2='52' y2='51' stroke='" + warna.teal[1] + "' stroke-width='3'/>";
+    g += "<line x1='30' y1='46' x2='54' y2='58' stroke='" + warna.krem[2] + "' stroke-width='3'/>";
+    g += "<line x1='40' y1='41' x2='60' y2='51' stroke='" + warna.krem[2] + "' stroke-width='3'/>";
+  } else if (nama === "peringatan") {
+    g += bayangan(50, 92, 30);
+    g += "<path d='M54 14 L90 82 L18 82 Z' fill='" + warna.peach[2] + "' stroke='" + warna.peach[2] + "' stroke-width='8' stroke-linejoin='round'/>";
+    g += "<path d='M50 10 L86 78 L14 78 Z' fill='" + warna.peach[1] + "' stroke='" + warna.peach[1] + "' stroke-width='8' stroke-linejoin='round'/>";
+    g += "<rect x='46' y='32' width='8' height='26' rx='4' fill='" + warna.navy[1] + "'/><circle cx='50' cy='67' r='4.5' fill='" + warna.navy[1] + "'/>";
+  } else if (nama === "cek") {
+    g += bayangan(50, 92, 30);
+    g += "<rect x='22' y='24' width='60' height='60' rx='16' fill='" + warna.teal[2] + "'/>";
+    g += "<rect x='18' y='18' width='60' height='60' rx='16' fill='" + warna.teal[1] + "'/>";
+    g += "<rect x='26' y='22' width='44' height='12' rx='6' fill='" + warna.teal[0] + "' opacity='0.5'/>";
+    g += "<path d='M32 48 L44 60 L66 36' fill='none' stroke='#fff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/>";
+  } else if (nama === "orang") {
+    g += bayangan(50, 92, 30);
+    g += "<path d='M22 86 C22 62 34 54 50 54 C66 54 78 62 78 86 Z' fill='" + warna.teal[1] + "'/>";
+    g += "<path d='M50 54 C66 54 78 62 78 86 L50 86 Z' fill='" + warna.teal[2] + "'/>";
+    g += "<circle cx='50' cy='34' r='16' fill='" + warna.peach[1] + "'/>";
+    g += "<path d='M50 18 A16 16 0 0 1 50 50 Z' fill='" + warna.peach[2] + "'/>";
+  }
+  return warnaTema("<svg class='ikon3d' viewBox='0 0 100 100' width='" + ukuran + "' height='" + ukuran + "'>" + g + "</svg>");
+}
+
+// bentuk 3D kecil yang melayang, untuk hiasan kepala halaman
+function hiasan3d() {
+  var s = "<svg class='hiasan3d' viewBox='0 0 220 120'>";
+  s += "<g class='apung a1'>" + kubus(40, 46, 18, 18, warna.peach) + "</g>";
+  s += "<g class='apung a2'><circle cx='112' cy='40' r='18' fill='" + warna.coral[1] + "'/><circle cx='106' cy='34' r='7' fill='" + warna.coral[0] + "'/></g>";
+  s += "<g class='apung a3'><ellipse cx='176' cy='62' rx='22' ry='9' fill='none' stroke='" + warna.teal[1] + "' stroke-width='7'/></g>";
+  s += "<g class='apung a2'>" + silinder(78, 84, 12, 5, 12, warna.muda) + "</g>";
+  s += "<g class='apung a1'>" + kubus(150, 18, 9, 9, warna.navy) + "</g>";
+  s += "</svg>";
+  return warnaTema(s);
+}
+
 // ---------- diagram per fase ----------
 function visualFase(kode) {
   var h = "";

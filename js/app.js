@@ -7,6 +7,7 @@ var tema = localStorage.getItem("ucn_tema") || "ungu";
 
 function terapkanTema() {
   document.body.classList.toggle("tema-hijau", tema === "hijau");
+  pasangIkonMenu();
   var tombol = document.querySelectorAll(".toggle-tema button");
   for (var i = 0; i < tombol.length; i++) {
     tombol[i].classList.toggle("aktif", tombol[i].getAttribute("data-tema") === tema);
@@ -26,13 +27,27 @@ var tabAktif = "panduan";
 
 // artefak yang WAJIB bisa diisi (sesuai ketentuan tugas)
 var artefakWajib = [
-  { hash: "c-data", fase: "c", label: "Data Architecture (Phase C)", nama: "Data Entity / Data Component Catalog",
+  { hash: "c-data", fase: "c", ikon: "katalog-data", label: "Data Architecture (Phase C)", nama: "Data Entity / Data Component Catalog",
     isi: "Lihat data apa yang dipakai dan di mana data itu disimpan." },
-  { hash: "c-aplikasi", fase: "c", label: "Application Architecture (Phase C)", nama: "Application Portfolio Catalog",
+  { hash: "c-aplikasi", fase: "c", ikon: "katalog-app", label: "Application Architecture (Phase C)", nama: "Application Portfolio Catalog",
     isi: "Lihat fungsi tiap aplikasi dan statusnya." },
-  { hash: "f-rencana", fase: "f", label: "Migration Planning (Phase F)", nama: "Implementation and Migration Plan",
+  { hash: "f-rencana", fase: "f", ikon: "kalender", label: "Migration Planning (Phase F)", nama: "Implementation and Migration Plan",
     isi: "Lihat kapan tiap paket kerja dimulai dan apa yang perlu selesai lebih dulu." }
 ];
+
+// judul dengan ikon 3D di depannya
+function judulIkon(tag, ikon, teks, kelas) {
+  return "<" + tag + " class='h-ikon " + (kelas || "") + "'>" + ikon3D(ikon, tag === "h2" ? 40 : 34) + "<span>" + teks + "</span></" + tag + ">";
+}
+
+// pasang ikon 3D di menu kiri (dipanggil ulang saat palet diganti)
+function pasangIkonMenu() {
+  var wadah = document.querySelectorAll(".ikon-menu");
+  for (var i = 0; i < wadah.length; i++) {
+    var fase = wadah[i].getAttribute("data-fase");
+    wadah[i].innerHTML = fase ? ikonFase(fase, 34) : ikon3D(wadah[i].getAttribute("data-ikon"), 34);
+  }
+}
 
 function kartuArtefak(daftar) {
   var html = "<div class='artefak-grid'>";
@@ -40,6 +55,7 @@ function kartuArtefak(daftar) {
     var a = daftar[i];
     html += "<a class='artefak-kartu' href='#" + a.hash + "'>";
     html += "<span class='badge-wajib'>Wajib</span>";
+    html += ikon3D(a.ikon, 58);
     html += "<p class='label-kecil'>" + a.label + "</p>";
     html += "<b>" + a.nama + "</b>";
     html += "<span class='kecil'>" + a.isi + "</span>";
@@ -182,10 +198,10 @@ function tampilkanBeranda() {
   var html = "";
   html += htmlPembuka();
 
-  html += "<h2 class='judul-seksi'>Artefak tugas</h2>";
+  html += judulIkon("h2", "kotak", "Artefak tugas", "judul-seksi");
   html += kartuArtefak(artefakWajib);
 
-  html += "<h2 class='judul-seksi' id='pilihFase'>Pilih fase</h2>";
+  html += "<div id='pilihFase'></div>" + judulIkon("h2", "tangga", "Pilih fase", "judul-seksi");
   html += "<div class='fase-grid'>";
   for (var i = 0; i < dataFase.length; i++) {
     var f = dataFase[i];
@@ -196,7 +212,13 @@ function tampilkanBeranda() {
   }
   html += "</div>";
 
-  html += "<h2 class='judul-seksi'>Studi kasus</h2>";
+  html += judulIkon("h2", "dokumen", "Studi kasus", "judul-seksi");
+  html += "<div class='angka-kasus'>";
+  html += "<div>" + ikon3D("peringatan", 46) + "<p><b>37</b>penerima beasiswa ganda</p></div>";
+  html += "<div>" + ikon3D("kalender", 46) + "<p><b>6 minggu</b>sampai dana cair</p></div>";
+  html += "<div>" + ikon3D("dokumen", 46) + "<p><b>3 minggu</b>menyusun laporan donor</p></div>";
+  html += "<div>" + ikon3D("koin", 46) + "<p><b>Rp750 jt</b>anggaran perbaikan</p></div>";
+  html += "</div>";
   html += "<div class='kartu kasus'>";
   html += "<div class='kasus-kiri'>";
   html += "<h3>" + studiKasus.nama + "</h3>";
@@ -219,6 +241,7 @@ function tampilkanFase(fase) {
 
   var html = "";
   html += "<div class='kepala-fase'>";
+  html += hiasan3d();
   html += ikonFase(fase.kode, 72);
   html += "<div>";
   html += "<p class='label-kecil'>" + fase.referensi + "</p>";
@@ -266,30 +289,30 @@ function tampilkanPanduan(fase) {
   if (fase.punyaArtefak) {
     var punyaFase = artefakWajib.filter(function (a) { return a.fase === fase.kode; });
     html += "<div class='kotak-wajib'>";
-    html += "<p>Buka artefak di bawah untuk melihat atau mengubah isinya.</p>";
+    html += "<div class='kotak-wajib-judul'>" + ikon3D("cek", 40) + "<p>Buka artefak di bawah untuk melihat atau mengubah isinya.</p></div>";
     html += kartuArtefak(punyaFase);
     html += "</div>";
   }
 
   html += "<div class='kartu'>";
-  html += "<h3>Tujuan fase</h3>";
+  html += judulIkon("h3", "target", "Tujuan fase");
   html += buatList(fase.tujuan);
   html += "</div>";
 
   // alur input -> langkah -> output
   html += "<div class='alur-tiga'>";
-  html += "<div class='kartu'><h3><span class='angka'>1</span> Bahan awal</h3>" + buatList(fase.input) + "</div>";
-  html += "<div class='kartu'><h3><span class='angka'>2</span> Langkah utama</h3><ol class='langkah'>";
+  html += "<div class='kartu'>" + judulIkon("h3", "input", "1. Bahan awal") + buatList(fase.input) + "</div>";
+  html += "<div class='kartu'>" + judulIkon("h3", "tangga", "2. Langkah utama") + "<ol class='langkah'>";
   for (var i = 0; i < fase.aktivitas.length; i++) {
     html += "<li>" + fase.aktivitas[i] + "</li>";
   }
   html += "</ol></div>";
-  html += "<div class='kartu'><h3><span class='angka'>3</span> Hasil</h3>" + buatList(fase.output);
+  html += "<div class='kartu'>" + judulIkon("h3", "kotak", "3. Hasil") + buatList(fase.output);
   html += "</div>";
   html += "</div>";
 
   html += "<div class='kartu kartu-contoh'>";
-  html += "<h3>Contoh pada " + studiKasus.singkat + "</h3>";
+  html += judulIkon("h3", "bintang", "Contoh pada " + studiKasus.singkat);
   html += "<div class='visual'>" + visualFase(fase.kode) + "</div>";
   html += "<p>" + fase.contoh.intro + "</p>";
   html += buatList(fase.contoh.poin);
@@ -298,7 +321,7 @@ function tampilkanPanduan(fase) {
   }
   html += "</div>";
 
-  html += "<p class='hubungan'><b>Kaitan dengan fase lain.</b> " + fase.hubungan + "</p>";
+  html += "<div class='hubungan'>" + ikon3D("rantai", 40) + "<p><b>Kaitan dengan fase lain.</b> " + fase.hubungan + "</p></div>";
 
   document.getElementById("isiTab").innerHTML = html;
 }

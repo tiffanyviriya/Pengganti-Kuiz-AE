@@ -61,19 +61,19 @@ function tampilkanStudioC() {
 
   html += "<div class='kartu'>";
   if (katalogAktif === "data") {
-    html += "<div class='kepala-artefak'><div>";
+    html += "<div class='kepala-artefak'><div class='kepala-artefak-kiri'>" + ikon3D("katalog-data", 64) + "<div>";
     html += "<h3>Data Entity / Data Component Catalog <span class='badge-wajib'>Wajib</span></h3>";
     html += "<p class='kecil'>Di katalog ini kamu bisa melihat data apa yang dipakai, bagaimana data dikelompokkan, dan di mana data disimpan (TOGAF 9.2, 31.6.4).</p>";
-    html += "</div><button class='tombol' id='btnTambahEntitas' onclick='bukaFormEntitas(null)'>+ Tambah entitas</button></div>";
+    html += "</div></div><button class='tombol' id='btnTambahEntitas' onclick='bukaFormEntitas(null)'>+ Tambah entitas</button></div>";
     html += "<div class='info-artefak'><span><b>Cara pakai:</b> klik + Tambah, atau Ubah / Hapus di tiap baris</span><span><b>Simpan:</b> otomatis di browser</span><span><b>Terhubung ke:</b> Application Portfolio Catalog (kolom Dipakai oleh)</span></div>";
     html += "<div class='scroll-tabel'><table class='tabel'><thead><tr>";
     html += "<th>ID</th><th>Entitas data</th><th>Komponen logis</th><th>Komponen fisik (penyimpanan)</th><th>Pemilik</th><th>Klasifikasi</th><th>Dipakai oleh</th><th></th>";
     html += "</tr></thead><tbody id='tabelEntitas'></tbody></table></div>";
   } else {
-    html += "<div class='kepala-artefak'><div>";
+    html += "<div class='kepala-artefak'><div class='kepala-artefak-kiri'>" + ikon3D("katalog-app", 64) + "<div>";
     html += "<h3>Application Portfolio Catalog <span class='badge-wajib'>Wajib</span></h3>";
     html += "<p class='kecil'>Katalog ini mencatat aplikasi yang dipakai, layanan yang diberikan, serta fungsi bisnis yang didukung (TOGAF 9.2, 31.6.5).</p>";
-    html += "</div><button class='tombol' id='btnTambahAplikasi' onclick='bukaFormAplikasi(null)'>+ Tambah aplikasi</button></div>";
+    html += "</div></div><button class='tombol' id='btnTambahAplikasi' onclick='bukaFormAplikasi(null)'>+ Tambah aplikasi</button></div>";
     html += "<div class='info-artefak'><span><b>Cara pakai:</b> klik + Tambah, atau Ubah / Hapus di tiap baris</span><span><b>Simpan:</b> otomatis di browser</span><span><b>Terhubung ke:</b> fungsi bisnis F1 - F8 (Phase B) dan paket kerja (Phase F)</span></div>";
     html += "<p class='ringkas-status' id='ringkasStatus'></p>";
     html += "<div class='scroll-tabel'><table class='tabel'><thead><tr>";

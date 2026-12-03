@@ -2042,3 +2042,75 @@ label.cek input {
     flex-wrap: wrap;
   }
 }
+
+/* ---------- popup kembalikan data contoh ---------- */
+.reset-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--tint-oranye);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.reset-info p {
+  margin: 0;
+}
+
+.reset-list {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+}
+
+.reset-list li {
+  margin-bottom: 3px;
+}
+
+.reset-angka {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.reset-angka div {
+  background: var(--latar);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.reset-angka span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--teks-2);
+}
+
+.reset-catatan {
+  font-size: 13px;
+  color: var(--rose-gelap);
+  background: var(--tint-rose);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 0 0 4px 0;
+}
+
+.tombol-bahaya {
+  background: var(--rose);
+  border-color: var(--rose);
+}
+
+.tombol-bahaya:hover {
+  background: var(--rose-gelap);
+  border-color: var(--rose-gelap);
+}
+
+@media (max-width: 680px) {
+  .reset-angka {
+    grid-template-columns: 1fr;
+  }
+}

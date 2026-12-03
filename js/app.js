@@ -341,12 +341,35 @@ function gantiTab(nama) {
 
 // ---------- reset ----------
 function resetData() {
-  var yakin = confirm("Kembalikan data contoh? Semua isian artefak yang sekarang akan diganti.");
-  if (!yakin) return;
+  // popup penjelasan sebelum data dikembalikan
+  var isiSekarang = daftarEntitas.length + " entitas data, " + daftarAplikasi.length + " aplikasi, dan " + daftarPaket.length + " paket kerja";
+  var isiContoh = contohDataEntitas.length + " entitas data, " + contohAplikasi.length + " aplikasi, dan " + contohPaketKerja.length + " paket kerja";
+  var f = "";
+  f += "<div class='reset-info'>" + ikon3D("peringatan", 56) + "<p>Tombol ini mengembalikan <b>tiga artefak wajib</b> ke data contoh studi kasus Sistem Beasiswa UCN.</p></div>";
+  f += "<p class='label-form'>Yang akan diganti</p>";
+  f += "<ul class='reset-list'>";
+  f += "<li>Data Entity / Data Component Catalog (Phase C)</li>";
+  f += "<li>Application Portfolio Catalog (Phase C)</li>";
+  f += "<li>Implementation and Migration Plan, termasuk strateginya (Phase F)</li>";
+  f += "</ul>";
+  f += "<div class='reset-angka'><div><span>Isi sekarang</span>" + isiSekarang + "</div><div><span>Setelah dikembalikan</span>" + isiContoh + "</div></div>";
+  f += "<p class='label-form'>Kapan dipakai?</p>";
+  f += "<ul class='reset-list'>";
+  f += "<li>Setelah mencoba menambah, mengubah, atau menghapus data dan ingin mulai dari awal lagi.</li>";
+  f += "<li>Kalau ada data contoh yang tidak sengaja terhapus.</li>";
+  f += "</ul>";
+  f += "<p class='reset-catatan'>Hanya berlaku di browser ini, jadi data orang lain dan pilihan warna tidak ikut berubah. Perubahan yang kamu buat akan hilang dan tidak bisa dibatalkan.</p>";
+  f += "<div class='modal-tombol'><button class='tombol tombol-garis' onclick='tutupModal()'>Batal</button>";
+  f += "<button class='tombol tombol-bahaya' id='btnYakinReset' onclick='jalankanReset()'>Ya, kembalikan data contoh</button></div>";
+  bukaModal("Kembalikan data contoh?", f);
+}
+
+function jalankanReset() {
   localStorage.removeItem(KUNCI_DATA);
   localStorage.removeItem(KUNCI_APLIKASI);
   localStorage.removeItem(KUNCI_PAKET);
   localStorage.removeItem(KUNCI_STRATEGI);
+  tutupModal();
   muatDataC();
   muatDataF();
   tampilkanHalaman();
